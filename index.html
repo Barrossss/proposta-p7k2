@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta para a AJUBEMGE · SIGA novo, site e aplicativo · Matheus Barros e Igor Costa</title>
+<meta name="description" content="Proposta comercial para a diretoria da AJUBEMGE: o SIGA novo, o site e o aplicativo dos associados, com um só fornecedor.">
+<link rel="stylesheet" href="assets/base.css">
+<script>if(!/estatico/.test(location.search)&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:4.6rem;font-size:17px}
+body{font-size:1.04rem}
+.wrap{max-width:76rem;margin:0 auto;padding:0 28px}
+section{padding:60px 0}
+.faixa-ink{background:var(--azul-fundo);color:#F4F6FF}
+.faixa-ink p,.faixa-ink li{color:#D4DAF5}
+.faixa-ink a{color:var(--apoio)}
+.faixa-2{background:var(--papel-2)}
+h2.t{font-size:clamp(1.7rem,3.2vw,2.5rem);max-width:24ch;margin-bottom:14px}
+h3{font-size:1.25rem}
+.lede{font-size:1.1rem;color:var(--tinta-2);max-width:46rem}
+.faixa-ink .lede{color:#D4DAF5}
+.laranja{color:var(--azul)}
+.faixa-ink .laranja{color:var(--apoio)}
+
+/* barra de navegação */
+.barra{position:sticky;top:0;z-index:40;background:rgba(246,248,253,.97);border-bottom:1px solid var(--linha)}
+.barra .wrap{display:flex;align-items:center;gap:18px;min-height:58px}
+.barra .nome{font-weight:800;white-space:nowrap;font-size:.95rem;letter-spacing:-.01em}
+.barra nav{display:flex;gap:2px;flex:1;justify-content:center}
+.menu-btn{display:none;font:inherit;font-weight:800;font-size:.9rem;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:23px;border:1.5px solid var(--linha-forte);background:#fff;color:var(--tinta);cursor:pointer}
+.menu-btn svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@media (max-width:1280px){.barra .nome{display:none}}
+@media (max-width:1040px){
+  .barra .wrap{justify-content:space-between}
+  .menu-btn{display:inline-flex;margin-left:auto}
+  .barra nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#fff;padding:8px 18px 14px;border-bottom:1px solid var(--linha);box-shadow:0 14px 24px rgba(0,0,0,.16)}
+  .barra nav.aberto{display:flex}
+  .barra nav a{font-size:1.05rem;padding:14px 12px;border-radius:12px}
+}
+.barra nav a{color:var(--tinta);text-decoration:none;font-weight:700;font-size:.9rem;padding:11px 14px;border-radius:20px;white-space:nowrap}
+.barra nav a:hover,.barra nav a[aria-current="true"]{background:var(--azul);color:#fff}
+.barra .btn{min-height:46px;font-size:.9rem;padding:0 20px;flex:none}
+.leitura{position:absolute;left:0;bottom:-1px;height:3px;background:var(--apoio);width:0}
+
+/* capa */
+.capa{padding:34px 0 48px}
+.capa .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:40px;align-items:center}
+.capa h1{font-size:clamp(2.2rem,4.4vw,3.5rem);letter-spacing:-.025em;margin-bottom:18px}
+.capa h1 em{font-style:normal;color:var(--azul)}
+.capa .meta{margin-top:22px;font-weight:700;color:var(--tinta-2);font-size:.95rem;display:flex;align-items:center;gap:14px}
+.logo-capa{height:44px;width:auto;flex:none;mix-blend-mode:multiply}
+.capa .botoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.capa h1,.capa .lede,.capa .botoes{animation:sobe .7s var(--curva) both}
+.capa .lede{animation-delay:.08s}.capa .botoes{animation-delay:.16s}
+@keyframes sobe{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.janela-demo{border-radius:20px;overflow:hidden;background:var(--azul);box-shadow:0 22px 48px rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.18);border:1px solid var(--tinta)}
+.janela-demo .cab{display:flex;align-items:center;gap:8px;padding:9px 14px;color:#D4DAF5;font-size:.78rem;font-weight:700}
+.janela-demo .cab .abrir{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--apoio);color:var(--tinta);font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:16px;text-decoration:none;white-space:nowrap;transition:background-color .15s,transform .12s var(--curva)}
+.janela-demo .cab .abrir:hover{background:#FFD65C}.janela-demo .cab .abrir:active{transform:scale(.97)}
+.janela-demo .cab .abrir svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.janela-demo .cab .titulo{flex:1;text-align:center;margin:0 8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.janela-demo .cab .tb{display:flex;gap:6px}
+.sugestao{display:flex;gap:14px;align-items:flex-start;background:var(--azul-claro);border:1px solid #C3CBF0;border-radius:16px;padding:16px 20px;margin-top:22px}
+.sugestao svg{width:1.7rem;height:1.7rem;flex:none;fill:none;stroke:var(--azul);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.sugestao b{display:block;font-size:1.05rem;margin-bottom:2px}
+.sugestao p{font-size:.95rem;color:var(--tinta-2);font-weight:600}
+.nota-moldura{font-size:.84rem;font-weight:700;color:var(--tinta-2);margin-top:10px}
+.painel-parte[data-p="app"].on{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:30px;align-items:center}
+.painel-parte[data-p="app"] ul{grid-template-columns:1fr}
+.celular{width:19rem;max-width:100%;height:36rem;border-radius:42px;background:#0F1330;padding:9px;box-shadow:0 18px 40px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.16);margin:0 auto;position:relative}
+.celular iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff;display:block}
+.celular::before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:70px;height:7px;border-radius:4px;background:#0F1330;z-index:2}
+.cel-legenda{text-align:center;font-size:.82rem;font-weight:700;color:var(--tinta-2);margin-top:12px}
+@media (max-width:1000px){.painel-parte[data-p="app"].on{grid-template-columns:1fr}}
+.janela-demo .cab i{width:11px;height:11px;border-radius:50%;background:#4B55AD;flex:none}
+.janela-demo .cab span{margin-left:6px}
+.moldura{position:relative;background:var(--papel);overflow:hidden}
+.moldura iframe{border:0;display:block;position:absolute;left:0;top:0;transform-origin:0 0;background:var(--papel)}
+.etiqueta-ao-vivo{display:inline-flex;align-items:center;gap:8px;margin:10px 16px 12px;font-size:.78rem;font-weight:800;color:#8FE0B8}
+.etiqueta-ao-vivo::before{content:"";width:9px;height:9px;border-radius:50%;background:#8FE0B8}
+
+/* quem somos */
+.somos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.pessoas{display:grid;gap:0;border-top:2px solid var(--tinta)}
+.pessoa{padding:22px 0;border-bottom:1px solid var(--linha)}
+.pessoa b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pessoa span{color:var(--tinta-2);font-weight:600}
+.compromissos{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.compromissos li,.lista-ok li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.ic-ok{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:var(--pinho);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.faixa-ink .ic-ok{stroke:#8FE0B8}
+.lista-ok{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+
+/* portfólio */
+.port-topo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;margin-bottom:56px}
+.aparelho-mini{width:21rem;max-width:100%;height:42.5rem;border-radius:46px;background:#000;padding:10px;box-shadow:0 22px 48px rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.18);margin:0 auto}
+.aparelho-mini iframe{width:100%;height:100%;border:0;border-radius:36px;background:#000;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.vagas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.vaga{border:2.5px dashed #C99A1E;border-radius:20px;padding:28px;background:rgba(255,237,179,.35);display:grid;gap:10px;align-content:start;min-height:15rem}
+.vaga h3{color:var(--ambar)}
+.vaga p{color:var(--tinta-2);font-size:.95rem}
+
+/* SIGA */
+.problemas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid #4B55AD}
+.problema{padding:28px 28px 28px 0}
+.problema+.problema{padding-left:28px;border-left:1px solid #4B55AD}
+.problema b{display:block;font-size:1.5rem;line-height:1.15;margin-bottom:8px;color:#fff}
+.problema p{font-size:1rem}
+.problema .quant{font-size:2.6rem;font-weight:800;color:var(--apoio);line-height:1;margin-bottom:8px;display:block}
+.muda{display:grid;gap:0;margin-top:30px;border-top:2px solid var(--tinta)}
+.muda .l{display:grid;grid-template-columns:minmax(0,1fr) 3rem minmax(0,1.15fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--linha);align-items:start}
+.muda .l span:first-child{color:var(--tinta-2);font-weight:600;text-decoration:line-through;text-decoration-color:var(--linha-forte)}
+.muda .l span:last-child{font-weight:800}
+.muda .seta{color:var(--azul);font-weight:800;text-align:center}
+.tour{margin-top:56px;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:28px;align-items:start}
+.tour-abas{display:flex;flex-direction:column;gap:8px}
+.tour-abas button{font:inherit;font-weight:700;font-size:.95rem;text-align:left;min-height:52px;padding:0 18px;border-radius:14px;border:1.5px solid var(--linha-forte);background:#fff;color:var(--tinta);cursor:pointer}
+.tour-abas button[aria-pressed="true"]{background:var(--azul);color:#fff;border-color:var(--tinta)}
+.tour-abas button:hover:not([aria-pressed="true"]){background:var(--papel-2)}
+.tour-nota{font-size:.9rem;font-weight:600;color:var(--tinta-2);margin-top:12px}
+.estado{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:48px}
+.estado>div{border-radius:20px;padding:28px}
+.estado .feito{background:var(--pinho-claro)}
+.estado .falta{background:var(--ambar-claro);border:2px dashed #C99A1E}
+.estado h3{margin-bottom:14px}
+.estado ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-weight:600}
+.estado li{display:flex;gap:10px;align-items:flex-start}
+.estado .falta svg{stroke:var(--ambar)}
+.selo-estado{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:30px}
+.selo-estado .chip{font-size:1rem;padding:6px 16px}
+
+/* nuvem */
+.alterna{display:inline-flex;background:var(--papel-2);border-radius:30px;padding:5px;gap:4px;margin:8px 0 28px}
+.alterna button{font:inherit;font-weight:800;font-size:.95rem;min-height:50px;padding:0 24px;border:0;border-radius:26px;background:transparent;color:var(--tinta);cursor:pointer}
+.alterna button[aria-pressed="true"]{background:var(--azul);color:#fff}
+.alterna button[data-f="separado"]{color:var(--alerta)}.alterna button[data-f="junto"]{color:var(--pinho)}
+.alterna button[data-f="separado"][aria-pressed="true"]{background:var(--alerta);color:#fff}.alterna button[data-f="junto"][aria-pressed="true"]{background:var(--pinho);color:#fff}
+.faixa-ink .alterna{background:#2F3890}.faixa-ink .alterna button{color:#F4F6FF}.faixa-ink .alterna button[aria-pressed="true"]{background:var(--apoio);color:var(--tinta)}
+.cenario{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.cenario .caixas{display:grid;gap:14px}
+.no{background:#fff;border:2px solid var(--tinta);border-radius:16px;padding:16px 20px;font-weight:800;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.no small{font-weight:600;color:var(--tinta-2);display:block;font-size:.85rem}
+.no.velho{border-color:var(--alerta);background:var(--alerta-claro)}
+.no.novo{border-color:var(--pinho);background:var(--pinho-claro)}
+.cenario ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-weight:600}
+.cenario li{display:flex;gap:12px;align-items:flex-start}
+.ic-x{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:var(--alerta);stroke-width:2.6;stroke-linecap:round;margin-top:3px}
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:52px;border-top:2px solid var(--tinta);counter-reset:p}
+.passos li{list-style:none;padding:22px 22px 0 0;position:relative}
+.passos li+li{padding-left:22px;border-left:1px solid var(--linha)}
+.passos b{display:block;font-size:1.15rem;margin-bottom:6px}
+.passos p{font-size:.95rem;color:var(--tinta-2)}
+.passos .dia{font-weight:800;color:var(--azul);font-size:.85rem;display:block;margin-bottom:4px}
+
+/* site e app */
+.partes{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:28px;margin-top:30px;align-items:start}
+.painel-parte{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:30px;display:none}
+.painel-parte.on{display:block}
+.painel-parte h3{font-size:1.6rem;margin-bottom:6px}
+.painel-parte .sub{color:var(--tinta-2);margin-bottom:18px}
+.painel-parte ul{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;font-weight:600}
+.painel-parte li{display:flex;gap:10px;align-items:flex-start}
+.acessivel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:48px}
+.acessivel div{border-top:3px solid var(--apoio);padding-top:14px}
+.acessivel b{display:block;font-size:1.1rem;margin-bottom:4px}
+.acessivel p{font-size:.95rem;color:var(--tinta-2)}
+.prazos{display:flex;gap:18px;flex-wrap:wrap;margin-top:40px;align-items:center}
+
+/* um fornecedor só */
+.fluxo-troca{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:10px}
+.diagrama{background:#fff;border:1px solid var(--linha);border-radius:24px;padding:28px}
+.diagrama svg{width:100%;height:auto;display:block}
+.diagrama text{font-family:var(--fonte);font-weight:700}
+.porque{background:var(--azul-claro);border:1px solid #C3CBF0;border-radius:20px;padding:24px 26px}
+.porque b{display:block;font-size:1.25rem;margin-bottom:8px}.porque p{color:var(--tinta-2);font-weight:600}
+.listas2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.col2{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:24px 26px}
+.col2 h3{font-size:1.3rem;margin-bottom:14px;color:var(--azul)}
+.col2 ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.col2 li{display:flex;gap:14px;align-items:flex-start}
+.col2 li svg{width:2.4rem;height:2.4rem;flex:none;padding:.5rem;border-radius:12px;background:var(--azul-claro);fill:none;stroke:var(--azul);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.col2 li b{display:block;font-size:1.05rem;line-height:1.2}.col2 li span{display:block;color:var(--tinta-2);font-size:.95rem;font-weight:600;margin-top:2px}
+.rodape-um{margin-top:22px;font-weight:600;color:var(--tinta-2);max-width:48rem}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.q{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .2s var(--curva),box-shadow .2s}
+.q:hover{border-color:var(--azul);transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.08)}
+.q>svg{width:2.8rem;height:2.8rem;padding:.6rem;border-radius:14px;background:var(--azul-claro);fill:none;stroke:var(--azul);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.q h3{font-size:1.3rem}.q p{color:var(--tinta-2);font-weight:600}
+.q .btn{align-self:flex-start;margin-top:10px}
+.q.larga{grid-column:1/-1}
+.q ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.q li{background:var(--papel);border-radius:14px;padding:14px 16px;color:var(--tinta-2);font-weight:600;font-size:.97rem}
+.q li b{display:block;color:var(--tinta);margin-bottom:2px}
+.nuvem{margin-top:34px;background:#fff;border:1px solid var(--linha);border-radius:24px;padding:30px 32px}
+.nuvem h3{font-size:1.7rem;margin-bottom:12px}
+.nuvem .gratis{background:var(--azul-claro);border:1px solid #C3CBF0;border-radius:16px;padding:14px 20px;font-weight:600;font-size:1.05rem}
+.nuvem .gratis b{color:var(--azul)}
+.nuvem .troca-t{margin:18px 0 0;font-weight:800;font-size:1.15rem}
+.nuvem .fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.nuvem .fatos div{background:var(--papel);border-radius:16px;padding:16px 18px}
+.nuvem .fatos b{display:block;font-size:1.1rem;color:var(--pinho);margin-bottom:2px}.nuvem .fatos span{color:var(--tinta-2);font-weight:600;font-size:.97rem}
+.q p a{color:var(--azul);font-weight:800}
+.vale{margin-top:36px;background:#fff;color:var(--tinta);border-radius:28px;padding:32px}
+.vale h3{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:6px}.vale .lede{color:var(--tinta-2);margin-bottom:22px}
+.vale-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vale article{background:var(--pinho-claro);border-radius:20px;padding:22px 24px;color:var(--tinta)}
+.vale small{display:block;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;color:var(--pinho)}
+.vale article>b{display:block;font-size:2.2rem;line-height:1.1;color:var(--pinho);margin:4px 0 4px;letter-spacing:-.02em}
+.vale .gr{font-weight:700;color:var(--tinta)}
+.vale ul{margin:10px 0 0;padding-left:1.2rem;color:var(--tinta-2);font-weight:600;display:grid;gap:4px}
+.vale .dia{margin-top:10px;font-weight:800;color:var(--pinho)}.vale a{color:var(--azul);font-weight:800}
+.faixa-ink .vale p,.faixa-ink .vale li{color:var(--tinta-2)}.faixa-ink .vale .gr{color:var(--tinta)}.faixa-ink .vale .dia{color:var(--pinho)}.faixa-ink .vale .lede{color:var(--tinta-2)}.faixa-ink .vale a{color:var(--azul)}
+.beneficios{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.beneficios li b{display:block;font-size:1.2rem}
+.beneficios li span{color:var(--tinta-2);font-size:1rem}
+
+/* investimento */
+.inv-grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;margin-top:20px;align-items:start}
+.opcoes-pacote{display:grid;gap:12px}
+.opcoes-pacote label{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:18px 20px;border:2px solid #4B55AD;border-radius:18px;cursor:pointer;background:#1B2160}
+.opcoes-pacote label:has(input:checked){border-color:var(--apoio);background:#2F3890}
+.opcoes-pacote input{width:1.4rem;height:1.4rem;accent-color:var(--apoio)}
+.opcoes-pacote b{font-size:1.15rem;display:block;color:#fff}
+.opcoes-pacote small{color:#B9C2EE;font-size:.88rem;font-weight:600}
+.opcoes-pacote .v{font-weight:800;font-size:1.15rem;text-align:right;color:#fff}
+.opcoes-pacote .v small{display:block}
+.total{background:#fff;color:var(--tinta);border-radius:24px;padding:32px}
+.total .rotulo{font-weight:800;color:var(--tinta-2);font-size:.9rem}
+.total .grande{font-size:clamp(2.6rem,6vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:4px 0 2px}
+.total .mensal{font-size:1.4rem;font-weight:800;color:var(--azul)}
+.total dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--linha);font-size:.98rem}
+.total dt{color:var(--tinta-2);font-weight:600}.total dd{margin:0;font-weight:800;text-align:right}
+.total .eco{margin-top:16px;background:var(--pinho-claro);color:var(--pinho);border-radius:14px;padding:12px 16px;font-weight:800;font-size:.95rem}
+.tab-preco{width:100%;border-collapse:collapse;margin-top:48px;font-size:1rem}
+.tab-preco th{text-align:left;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:#B9C2EE;padding:10px 14px;border-bottom:1.5px solid #6670C0}
+.tab-preco td{padding:16px 14px;border-bottom:1px solid #4B55AD;font-weight:600}
+.tab-preco td:not(:first-child),.tab-preco th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.tab-preco tr.pacote td{background:#2F3890;color:#fff;font-weight:800;font-size:1.1rem}
+.tab-preco tr.pacote td:first-child{border-radius:14px 0 0 14px}.tab-preco tr.pacote td:last-child{border-radius:0 14px 14px 0}
+.tab-preco .menos{color:#8FE0B8}
+.mercado{margin-top:52px;background:#1B2160;border-radius:24px;padding:32px}
+.mercado h3{color:#fff;margin-bottom:6px}
+.barras{display:grid;gap:16px;margin-top:22px}
+.barra-v .nome-b{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:#D4DAF5;margin-bottom:6px;font-size:.95rem;flex-wrap:wrap}
+.trilho{height:30px;background:#2A3380;border-radius:15px;overflow:hidden;position:relative}
+.trilho i{display:block;height:100%;border-radius:15px}
+.trilho .mercado-b{background:repeating-linear-gradient(45deg,#8A7A66 0 10px,#9B8B76 10px 20px);width:100%}
+.trilho .nosso{background:var(--apoio);min-width:6px}
+.fonte-mercado{font-size:.85rem;color:#B9C2EE;margin-top:16px;font-weight:600}
+.a-parte{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.a-parte div{border:1.5px solid #4B55AD;border-radius:18px;padding:22px}
+.a-parte b{color:#fff;display:block;margin-bottom:6px;font-size:1.1rem}
+.a-parte p{font-size:.95rem}
+
+/* condições */
+.cond{display:grid;gap:0;border-top:2px solid var(--tinta);margin-top:30px}
+.cond .l{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--linha);align-items:start}
+.cond b{font-size:1.1rem}
+.cond p{color:var(--tinta-2);font-size:1rem}
+.cond .est{justify-self:end}
+
+/* aceite */
+.aceite .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start}
+.form-aceite{background:#fff;color:var(--tinta);border-radius:24px;padding:32px}
+.form-aceite h3{margin-bottom:16px;font-size:1.4rem}
+.form-aceite label.op{display:flex;gap:14px;align-items:center;padding:16px 18px;border:2px solid var(--linha-forte);border-radius:16px;margin-bottom:10px;cursor:pointer;font-weight:800}
+.form-aceite label.op:has(input:checked){border-color:var(--tinta);background:var(--azul-claro)}
+.form-aceite input[type=radio]{width:1.3rem;height:1.3rem;accent-color:var(--tinta)}
+.form-aceite small{display:block;font-weight:600;color:var(--tinta-2)}
+.form-aceite .btn{width:100%;margin-top:10px}
+.contato{display:grid;gap:22px}
+.contato .linha{border-top:1px solid #4B55AD;padding-top:16px}
+.contato small{display:block;color:#B9C2EE;font-weight:800;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.contato a{font-size:1.4rem;font-weight:800;color:#fff;text-decoration:none;word-break:break-word;display:inline-block;padding:4px 0}
+.contato a:hover{color:var(--apoio)}
+.rodape{padding:34px 0;font-size:.9rem;color:var(--tinta-2);font-weight:600}
+.rodape .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* portfólio */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(20,26,63,.92);display:grid;place-items:center;padding:20px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(94vw,80rem);max-height:92vh;display:grid;gap:10px;justify-items:center}
+.lb img{max-width:100%;max-height:82vh;border-radius:8px;background:#fff}
+.lb figcaption{color:#F4F6FF;font-weight:700;font-size:.95rem}
+.lb button{position:absolute;font:inherit;border:0;border-radius:50%;width:56px;height:56px;background:#F4F6FF;color:var(--tinta);font-size:1.8rem;font-weight:800;cursor:pointer;display:grid;place-items:center;line-height:1}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%}.lb .nx{right:16px;top:50%}
+
+/* preços */
+.faixa-ink a.btn{color:var(--tinta)}
+.faixa-ink a.btn.sec{color:var(--tinta)}
+.pacotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.pac{background:#1B2160;border:1.5px solid #4B55AD;border-radius:24px;padding:26px}
+.pac h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
+.pac .preco{font-size:clamp(2.2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff}
+.pac .pg{margin-top:8px;font-weight:800;font-size:1.1rem;color:var(--apoio)}
+.pac .mes{margin:4px 0 20px;font-weight:700;color:#D4DAF5}
+.pac .lista-ok{gap:10px;padding-top:18px;border-top:1px solid #4B55AD;font-size:1rem}
+.mercado{margin-top:26px;background:transparent;border:1.5px solid #4B55AD;border-radius:20px;padding:24px 28px}
+.mercado h3{font-size:1.1rem}
+.mercado p{margin:6px 0 0;font-size:1rem}
+.combo{margin-top:36px;background:#fff;color:var(--tinta);border-radius:28px;padding:32px}
+.combo h3{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:8px}
+.combo .lede{color:var(--tinta-2)}
+.combo-grade{display:grid;gap:0;border-top:2px solid var(--tinta)}
+.combo .cl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.8fr);gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--linha)}
+.combo .cn{font-weight:800;font-size:1.15rem}
+.combo .antes{color:var(--tinta-2);text-decoration:line-through;text-decoration-thickness:2px;text-align:right;font-weight:600;font-size:1.15rem}
+.combo .agora{text-align:right;font-weight:800;font-size:1.6rem;color:var(--tinta)}
+.combo .tot .agora,.combo .mens .agora{color:var(--azul)}
+.economia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.economia>div{background:var(--pinho-claro);border-radius:18px;padding:18px 20px;color:var(--pinho)}
+.economia b{display:block;font-size:1.9rem;letter-spacing:-.02em;line-height:1.1}
+.economia span{font-weight:700;font-size:.92rem;display:block;margin-top:4px}
+.economia .soma{background:var(--azul);color:#fff}
+.economia .soma b{color:var(--apoio)}
+.economia .soma span{color:#D4DAF5}
+.combo .fonte-mercado{color:var(--tinta-2)}
+.cond .l{grid-template-columns:minmax(0,.8fr) minmax(0,1.8fr)}
+@media (max-width:1000px){.port-cab,.pacotes{grid-template-columns:1fr;gap:28px}.economia{grid-template-columns:1fr}.combo{padding:28px}.demo-fr iframe{height:40rem}}
+@media (max-width:640px){.combo .cl{grid-template-columns:1fr 1fr}.combo .cn{grid-column:1/-1}.cond .l{grid-template-columns:1fr}.pac{padding:24px}}
+
+@media (max-width:1000px){
+  .capa .wrap,.somos .wrap,.port-topo,.cenario,.fluxo-troca,.listas2,.qa,.q ul,.nuvem .fatos,.vale-grade,.inv-grade,.aceite .wrap,.tour,.partes,.estado,.a-parte{grid-template-columns:1fr}
+  .port-topo{gap:32px}.problemas,.passos,.acessivel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .problema+.problema{border-left:0;padding-left:0}.problema{padding-right:0;border-bottom:1px solid #4B55AD}
+  .passos li+li{border-left:0;padding-left:0}
+  .tour-abas,.partes>.tour-abas{flex-direction:row;flex-wrap:wrap}
+  .barra .nome{display:none}
+}
+@media (max-width:640px){
+  html{font-size:18px}.wrap{padding:0 18px}section{padding:44px 0}.port{padding:28px 0 36px}
+  .problemas,.passos,.acessivel,.vagas,.painel-parte ul{grid-template-columns:1fr}
+  .muda .l{grid-template-columns:1fr}.muda .seta{display:none}
+  .cond .l{grid-template-columns:1fr}.cond .est{justify-self:start}
+  .barra .btn{display:none}
+}
+
+/* ===== segunda rodada: banco, modernizar, proteção, preços ===== */
+.banco-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.sub-t{font-size:1.7rem;margin-top:60px;margin-bottom:10px}
+.sub-t.claro{color:#fff}
+.comp{margin-top:36px;border-top:2px solid var(--tinta)}
+.comp-cab,.cr{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 3.4rem minmax(0,1fr);gap:14px;align-items:stretch}
+.comp-cab{padding:14px 0 8px}
+.comp-cab .hoje-t{grid-column:2;color:var(--alerta);font-size:1.05rem}
+.comp-cab .dep-t{grid-column:4;color:var(--pinho);font-size:1.05rem}
+.cr{padding:12px 0;border-bottom:1px solid var(--linha)}
+.cr .tema{font-weight:800;color:var(--tinta-2);padding-top:18px;font-size:.95rem}
+.cr .hoje,.cr .depois{border-radius:16px;padding:16px 20px;font-weight:500;line-height:1.4}
+.cr .hoje b,.cr .depois b{display:block;font-size:1.25rem;margin-bottom:4px;line-height:1.2}
+.cr .hoje{background:var(--alerta-claro);border:1.5px solid #E7B4AE}
+.cr .depois{background:var(--pinho-claro);border:1.5px solid #9CC5B4}
+.cr .seta{display:grid;place-items:center}
+.cr .seta i{display:block;width:100%;height:3px;background:var(--azul);position:relative}
+.cr .seta i::after{content:"";position:absolute;right:-1px;top:-6.5px;border-left:11px solid var(--azul);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.nota-ref{display:block;margin-top:8px;font-weight:700;color:var(--azul);font-size:.95rem}
+.suporte{margin-top:40px;background:#fff;border:1.5px solid var(--linha-forte);border-radius:24px;padding:32px}
+.suporte h3{font-size:1.6rem;margin-bottom:18px}
+.suporte-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}
+.suporte .novo,.suporte .velho{border-radius:18px;padding:22px 24px}
+.suporte .novo{background:var(--pinho-claro)}
+.suporte .velho{background:var(--alerta-claro)}
+.suporte b{font-size:1.15rem}
+.suporte p{margin:8px 0 0}
+.atencao{margin-top:20px;border-top:2px solid var(--tinta)}
+.at{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:18px 0;border-bottom:1px solid var(--linha)}
+.at .hoje::before,.at .dep::before{display:block;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.at .hoje::before{content:"Hoje";color:var(--alerta)}
+.at .dep::before{content:"No SIGA novo";color:var(--pinho)}
+.at .dep{font-weight:600}
+.numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:36px 0 40px;padding:28px 0;border-top:1px solid #4B55AD;border-bottom:1px solid #4B55AD}
+.numeros b{display:block;font-size:clamp(2.1rem,4vw,3rem);line-height:1.05;letter-spacing:-.02em;color:var(--apoio);margin-bottom:8px}
+.numeros span{color:#D4DAF5;font-weight:600;font-size:.98rem}
+.numeros b span{color:inherit;font-weight:inherit;font-size:inherit}
+.recebe-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px;font-size:1.05rem}
+.passos.escuro{border-top-color:#6670C0}
+.passos.escuro li+li{border-left-color:#4B55AD}
+.passos.escuro b{color:#fff}
+.passos.escuro p{color:#D4DAF5}
+.passos.escuro .dia{color:var(--apoio)}
+.cta-linha{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:56px;padding-top:32px;border-top:1px solid #4B55AD}
+.cta-linha p{font-size:1.4rem;font-weight:800;color:#fff;margin:0}
+.prot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.pi{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:24px 26px}
+.pi b{display:block;font-size:1.2rem;margin-bottom:6px;line-height:1.2}
+.pi p{color:var(--tinta-2)}
+.pi .sig{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed var(--linha-forte);font-weight:700;color:var(--pinho);font-size:.98rem}
+.ajustes{margin-top:30px;background:#1B2160;border:2px solid var(--apoio);border-radius:20px;padding:24px 28px}
+.ajustes b{display:block;color:#fff;font-size:1.3rem}
+.ajustes p{margin:6px 0 0}
+.tl-bloco{margin-top:44px}
+.tl-bloco h3,.tl-bloco h4{margin-bottom:6px}
+.tl-bloco.claro{margin-top:30px;padding-top:24px;border-top:1px solid var(--linha)}
+.tl{display:grid;gap:14px;margin-top:14px}
+.tl-meses,.tl-pista{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.tl-meses span{font-size:.82rem;font-weight:800;color:#B9C2EE;text-align:center;border-bottom:2px solid #4B55AD;padding-bottom:4px}
+.tl-rot{font-weight:800;color:#fff;margin-bottom:6px}
+.tl-bloco.claro .tl-meses span{color:var(--tinta-2);border-color:var(--linha)}
+.tl-bloco.claro .tl-rot{color:var(--tinta)}
+.tl-pista+.tl-pista{margin-top:4px}
+.bar{border-radius:12px;padding:8px 12px;font-weight:800;font-size:.92rem;line-height:1.2;display:flex;align-items:center;min-height:48px;transform-origin:left}
+.bar.p{background:var(--apoio);color:var(--tinta)}
+.bar.m{background:var(--pinho);color:#fff;box-shadow:inset 0 0 0 2px #8FE0B8}
+.tl-bloco.claro .bar.m{box-shadow:none}
+.bar.aj{background:var(--pinho-claro);color:var(--pinho);min-height:34px;font-size:.84rem;padding:4px 12px}
+.combo .cn small{display:block;font-size:.85rem;font-weight:600;color:var(--tinta-2)}
+.combo .antes{justify-self:end}
+.tl-leg{font-size:.9rem;font-weight:600;color:#B9C2EE;margin:0}
+.tl-bloco.claro .tl-leg{color:var(--tinta-2)}
+
+/* toque: todo botão responde ao dedo */
+.tour-abas button,.port-abas button,.galeria button,.alterna button,.form-aceite label.op{transition:transform .12s var(--curva),background-color .15s,border-color .15s}
+.tour-abas button:active,.port-abas button:active,.galeria button:active,.alterna button:active,.form-aceite label.op:active{transform:scale(.97)}
+@media (hover:hover){.pi,.pac{transition:transform .25s var(--curva)}.pi:hover,.pac:hover{transform:translateY(-3px)}}
+
+/* movimento: só transform e opacity, e só para quem não pediu menos movimento */
+.capa h1 em{text-decoration:underline;text-decoration-color:var(--apoio);text-decoration-thickness:.08em;text-underline-offset:.1em;animation:traco .9s var(--curva) .75s both}
+@keyframes traco{from{text-decoration-color:transparent}to{text-decoration-color:var(--apoio)}}
+.capa .janela-demo{animation:entra 1s var(--curva) .25s both}
+@keyframes entra{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  html.anim [data-rv]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--curva),transform .7s var(--curva);transition-delay:var(--d,0s)}
+  html.anim [data-rv].vis{opacity:1;transform:none}
+  html.anim .cr .depois{opacity:0;transform:translateX(-16px);transition:opacity .6s var(--curva) .35s,transform .6s var(--curva) .35s}
+  html.anim .cr .seta i{transform:scaleX(0);transform-origin:left;transition:transform .5s var(--curva) .2s}
+  html.anim .cr.vis .depois{opacity:1;transform:none}
+  html.anim .cr.vis .seta i{transform:none}
+  html.anim .bar{transform:scaleX(0);transition:transform .8s var(--curva);transition-delay:calc(var(--i,0)*.12s + .15s)}
+  html.anim .tl-bloco.vis .bar{transform:none}
+  html.anim .combo .antes{text-decoration:none;position:relative}
+  html.anim .combo .antes::after{content:"";position:absolute;left:-3px;right:-3px;top:55%;height:3px;background:var(--alerta);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--curva);transition-delay:calc(var(--i,0)*.15s + .4s)}
+  html.anim .combo.vis .antes::after{transform:none}
+  html.anim iframe.fade{opacity:0;transition:opacity .6s ease}
+  html.anim iframe.fade.pronto{opacity:1}
+}
+@media (max-width:1000px){
+  .banco-grid,.suporte-col,.at,.prot,.recebe-lista{grid-template-columns:1fr}
+  .numeros{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .comp-cab{display:none}
+  .cr{grid-template-columns:1fr;gap:8px}
+  .cr .tema{padding-top:0}
+  .cr .seta{height:1.8rem}
+  .cr .seta i{width:3px;height:100%}
+  .cr .seta i::after{right:auto;top:auto;bottom:-1px;left:-6.5px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid var(--azul);border-bottom:0}
+  .at{gap:10px}
+}
+@media (max-width:1000px) and (prefers-reduced-motion:no-preference){
+  html.anim .cr .seta i{transform:scaleY(0);transform-origin:top}
+  html.anim .cr.vis .seta i{transform:none}
+  html.anim .cr .depois{transform:translateY(12px)}
+}
+@media (max-width:640px){.numeros{grid-template-columns:1fr}.cta-linha{flex-direction:column;align-items:flex-start}.bar{font-size:.82rem;padding:6px 8px}.suporte,.ajustes{padding:22px}}
+
+
+/* ===== portfólio: seletor + carrossel ===== */
+.port{padding:22px 0 36px}
+.port-topo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 36px;align-items:end;margin:0 0 16px}
+.port-topo h2{margin:0;max-width:none}
+.port-topo .lede{margin:0;font-size:1rem;max-width:36rem}
+.port-abas{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.port-abas button{font:inherit;display:flex;align-items:center;gap:10px;text-align:left;min-height:54px;padding:6px 18px 6px 14px;border-radius:16px;border:1.5px solid var(--linha-forte);background:#fff;color:var(--tinta);cursor:pointer;transition:transform .12s var(--curva),background-color .2s,border-color .2s}
+.port-abas button:active{transform:scale(.97)}
+.port-abas button b{display:block;font-size:1rem;line-height:1.15}
+.port-abas button small{display:block;font-size:.78rem;font-weight:600;color:var(--tinta-2)}
+.port-abas .ponto{width:14px;height:14px;border-radius:50%;background:var(--dest);box-shadow:0 0 0 2px var(--c);flex:none}
+.port-abas button:hover:not([aria-selected="true"]){background:var(--papel-2)}
+.port-abas button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.port-abas button[aria-selected="true"] small{color:inherit;opacity:.9}
+.port-abas button[aria-selected="true"] .ponto{box-shadow:0 0 0 2px #fff}
+.proj{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:28px;align-items:center;background:var(--f);color:var(--t);border-radius:22px;padding:16px 18px;border:1.5px solid var(--linha-forte);box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.proj[data-lay="b"]{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.proj[data-lay="b"] .proj-info{order:2}
+.proj-info{min-width:0}
+.setor{display:inline-block;font-weight:800;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--c)}
+.proj-info h3{font-size:2rem;margin:8px 0 8px;color:var(--t);letter-spacing:-.02em}
+.pitch{font-size:.98rem;color:var(--m);line-height:1.45}
+.dest{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.dest li{border-left:3px solid var(--d);padding-left:12px}
+.dest b{display:block;font-size:1rem;color:var(--t);line-height:1.2}
+.dest span{display:block;font-size:.88rem;color:var(--m);line-height:1.38;margin-top:2px}
+.proj .chips{margin:14px 0 0;gap:6px}
+.tec{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--m);color:var(--m)}
+/* identidade de cada projeto */
+.proj[data-id="treino"] .setor{background:var(--c);color:var(--on);padding:4px 12px;border-radius:999px}
+.proj[data-id="treino"] .car-vista{background:#0B0B0B}
+.proj[data-id="ambtec"]{border-color:#C9D3E8}
+.proj[data-id="ambtec"] .setor{background:var(--d);color:#16260A;padding:5px 14px;border-radius:6px;font-size:.82rem}
+.proj[data-id="ambtec"] h3{color:#1E3A6E}
+.proj[data-id="ambtec"] .car-vista{background:#E6ECF7}
+.proj[data-id="gs"] .setor{background:var(--c);color:#fff;padding:4px 12px;border-radius:6px}
+.proj[data-id="gs"] .car-vista{background:#fff}
+.proj[data-id="sh"]{border-color:#24385F;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.proj[data-id="sh"] .proj-info{border-left:3px solid #3B82F6;padding-left:16px}
+.proj[data-id="sh"] .setor{font-family:ui-monospace,monospace;text-transform:none;letter-spacing:0;font-size:.9rem}
+.proj[data-id="sh"] .setor::before{content:"// "}
+.proj[data-id="muninn"]{border-color:#2A2A40;background:var(--f);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.proj[data-id="muninn"] .setor{border:1.5px solid var(--c);padding:3px 12px;border-radius:999px}
+.proj[data-id="muninn"] h3{font-family:ui-monospace,monospace;letter-spacing:-.04em}
+.proj[data-id="sh"] .car-vista,.proj[data-id="muninn"] .car-vista{background:#05060C}
+.car{display:flex;flex-direction:column;gap:9px;min-width:0}
+.car:focus-visible{outline:3px solid var(--c);outline-offset:4px;border-radius:14px}
+.car-vista{position:relative;aspect-ratio:16/9.4;border-radius:14px;overflow:hidden;cursor:zoom-in;touch-action:pan-y;border:1px solid rgba(127,127,127,.3)}
+.car-trilho{display:flex;height:100%;transition:transform .55s var(--curva)}
+.car-trilho.arrasta{transition:none}
+.slide{flex:0 0 100%;height:100%;margin:0;position:relative}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.car-seta{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--tinta);box-shadow:0 3px 10px rgba(0,0,0,.3);cursor:pointer;display:grid;place-items:center;transition:transform .12s var(--curva)}
+.car-seta:active{transform:translateY(-50%) scale(.93)}
+.car-seta svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.car-seta.pv{left:10px}.car-seta.nx{right:10px}
+.car-amplia{position:absolute;right:10px;bottom:10px;font-size:.74rem;font-weight:700;background:rgba(20,26,63,.86);color:#fff;padding:4px 11px;border-radius:999px;pointer-events:none}
+.car-pe{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.car-leg{font-weight:700;font-size:.9rem;color:var(--t);min-width:0}
+.car-pontos{display:flex;gap:7px;flex:none}
+.car-pontos button{position:relative;width:11px;height:11px;border-radius:50%;border:0;padding:0;background:var(--m);opacity:.45;cursor:pointer;transition:width .25s var(--curva),opacity .2s,background-color .2s}
+.car-pontos button::before{content:"";position:absolute;inset:-13px -4px}
+.car-pontos button[aria-current="true"]{width:26px;border-radius:6px;background:var(--c);opacity:1}
+.aviso-sim{display:flex;gap:9px;align-items:center;font-weight:700;font-size:.9rem;padding:8px 12px;border-radius:10px;background:rgba(127,127,127,.16);color:var(--t);margin:0}
+.aviso-sim svg{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.proj.troca{animation:trocaProj .4s var(--curva) both}
+@keyframes trocaProj{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:1000px){
+  .port-topo{grid-template-columns:1fr}
+  .proj,.proj[data-lay="b"]{grid-template-columns:1fr;gap:18px;padding:16px}
+  .proj .car{order:-1}.proj[data-lay="b"] .proj-info{order:0}
+  .proj-info h3{font-size:1.7rem}
+}
+@media (max-width:640px){
+  .port-abas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}
+  .port-abas button{flex:none}
+  .car-seta{width:42px;height:42px}
+  .car-amplia{display:none}
+  .car-pe{flex-direction:column;align-items:flex-start;gap:8px}
+}
+
+@media print{.barra{display:none}section{padding:32px 0;break-inside:avoid}iframe{display:none}}
+</style>
+</head>
+<body>
+
+<header class="barra">
+<meta name="robots" content="noindex, nofollow">
+  <div class="wrap">
+    <span class="nome">Matheus Barros · Igor Costa</span>
+    <nav id="menu" aria-label="Seções da proposta">
+      <a href="#somos">Quem somos</a><a href="#portfolio">Portfólio</a><a href="#siga">O SIGA novo</a><a href="#modernizar">Modernizar</a><a href="#site-app">Site e app</a><a href="#duvidas">Perguntas</a><a href="#investimento">Investimento</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    <a class="btn mini" href="#aceite">Quero fechar</a>
+  </div>
+  <i class="leitura" id="leitura"></i>
+</header>
+
+<main>
+<!-- CAPA: sem preço -->
+<section class="capa" id="capa">
+  <div class="wrap">
+    <div>
+      <h1>O SIGA novo, o site e o aplicativo da AJUBEMGE. <em>Um só parceiro.</em></h1>
+      <p class="lede">Reconstruímos o SIGA do zero e ele está quase pronto: falta só a equipe da AJUBEMGE conferir e aprovar. Em vez de comprar três coisas de três fornecedores, a associação recebe tudo funcionando junto.</p>
+      <div class="botoes">
+        <a class="btn" href="#siga">Ver o SIGA novo funcionando</a>
+        <a class="btn sec" href="#somos">Ler a proposta</a>
+      </div>
+      <p class="meta"><img class="logo-capa" src="assets/logo.png" alt="Logotipo da AJUBEMGE"><span>Proposta para a diretoria da AJUBEMGE<br>Belo Horizonte, dezembro de 2026</span></p>
+    </div>
+    <div class="janela-demo" aria-label="Demonstração do SIGA novo, clicável">
+      <div class="cab"><i></i><i></i><i></i><span class="titulo">SIGA novo · demonstração com dados fictícios</span><a class="abrir" href="siga-demo/index.html" target="_blank" rel="noopener">Abrir em tela cheia<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M10 6H5v13h13v-5"/></svg></a></div>
+      <div class="moldura" data-escala="1100x700"><iframe src="siga-demo/index.html?pular=1#inicio" title="Demonstração do SIGA novo" loading="lazy"></iframe></div>
+      <div class="etiqueta-ao-vivo">Clique e use: é a demonstração de verdade · o visual é uma sugestão nossa</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUEM SOMOS -->
+<section class="somos faixa-2" id="somos">
+  <div class="wrap">
+    <div>
+      <h2 class="t" data-rv>Dois desenvolvedores, uma conversa direta</h2>
+      <p class="lede">Nós dois fazemos o trabalho do começo ao fim e falamos direto com a AJUBEMGE, sem gerente de conta e sem intermediário. Quem explica o sistema é quem o construiu.</p>
+      <ul class="compromissos">
+        <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>A diretoria vê o sistema funcionando desde a primeira semana, não só no fim.</li>
+        <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Código, contas e dados ficam em nome da associação.</li>
+        <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Documentação e manual escritos para que outra equipe possa assumir, se um dia a AJUBEMGE quiser.</li>
+      </ul>
+    </div>
+    <div class="pessoas" data-rv>
+      <div class="pessoa"><b>Matheus Barros</b><span>Desenvolvimento do SIGA, do site, do aplicativo e do painel · contato principal</span></div>
+      <div class="pessoa"><b>Igor Costa</b><span>Desenvolvimento do SIGA, do site, do aplicativo e do painel</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section id="portfolio" class="port">
+  <div class="wrap">
+    <div class="port-topo">
+      <h2 class="t" data-rv>O que já construímos</h2>
+      <p class="lede" data-rv>Quatro sistemas web e um aplicativo de celular que substituem planilhas e scripts soltos. Escolha um e veja as telas.</p>
+    </div>
+    <div class="port-abas" id="port-abas" role="tablist" aria-label="Projetos do portfólio"></div>
+    <div id="port-painel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="lb" id="lb" hidden><button class="x" aria-label="Fechar">×</button><button class="pv" aria-label="Anterior">‹</button><figure><img id="lbimg" alt="Print ampliado" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption id="lbcap"></figcaption></figure><button class="nx" aria-label="Próxima">›</button></div>
+
+<!-- O SIGA NOVO -->
+<section id="siga">
+  <div class="wrap">
+    <h2 class="t" data-rv>O SIGA novo: o mesmo trabalho, numa base moderna</h2>
+    <p class="lede" data-rv>Reconstruímos o SIGA do zero. As telas, os campos e as regras são os de hoje, com letra maior e um caminho só. Está quase pronto: falta a equipe da AJUBEMGE conferir e aprovar.</p>
+
+    <div class="tour" data-rv>
+      <div>
+        <div class="tour-abas" id="tour-abas" role="group" aria-label="Telas do SIGA novo">
+          <button data-t="associados" aria-pressed="true">Ficha do associado</button>
+          <button data-t="consulta" aria-pressed="false">Consulta avançada</button>
+          <button data-t="mensalidades" aria-pressed="false">Mensalidades</button>
+          <button data-t="relatorios" aria-pressed="false">Relatórios</button>
+          <button data-t="debito" aria-pressed="false">Débito automático</button>
+          <button data-t="backup" aria-pressed="false">Backup</button>
+        </div>
+        <p class="tour-nota">Esta é a nossa sugestão de visual. <a href="#sugestao-visual">Veja abaixo</a>. Os nomes das telas, dos campos e dos botões são os do SIGA de verdade; os dados são inventados.</p>
+      </div>
+      <div class="janela-demo">
+        <div class="cab"><i></i><i></i><i></i><span class="titulo">SIGA novo · demonstração com dados fictícios</span><a class="abrir" id="tour-abrir" href="siga-demo/index.html" target="_blank" rel="noopener">Abrir em tela cheia<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M10 6H5v13h13v-5"/></svg></a></div>
+        <div class="moldura" data-escala="1240x800"><iframe id="tour-frame" src="siga-demo/index.html?pular=1#associados" title="Demonstração do SIGA novo" loading="lazy"></iframe></div>
+      </div>
+    </div>
+
+    <div class="sugestao" id="sugestao-visual" data-rv><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.400 0 2-1 1.500-2.200-.6-1.300.3-2.800 1.800-2.800H18a3 3 0 0 0 3-3c0-5-4-10-9-10zM7.500 11h.01M10 7.500h.01M14 7.500h.01M16.500 11h.01"/></svg><div><b>Esta é a nossa sugestão de visual. A palavra final é de vocês.</b><p>Cores, telas e organização podem ser escolhidas e ajustadas ao gosto da equipe, sem custo, durante a implantação, enquanto as parcelas estão em andamento. Mostramos um caminho; vocês decidem o que fica.</p></div></div>
+
+    <div class="estado" data-rv>
+      <div class="feito"><h3>O que já está feito</h3>
+        <ul class="lista-ok" style="gap:10px">
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>As telas e funções do SIGA, reconstruídas e testadas por nós: associados, consulta avançada, mensalidades, relatórios, etiquetas, backup, usuários e permissões.</li>
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Funciona no banco atual e também no PostgreSQL, com a migração conferida tabela a tabela.</li>
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Manual do usuário e guia rápido escritos; roteiro de homologação pronto.</li>
+        </ul></div>
+    </div>
+    <div class="selo-estado" data-rv><span class="chip laranja">Cerca de 91% implementado</span><span class="chip">0% homologado</span><span style="font-weight:600;color:var(--tinta-2)">Dizemos assim porque é o estado real: quase pronto, falta a equipe validar.</span></div>
+  </div>
+</section>
+
+<!-- POR QUE MODERNIZAR -->
+<section class="faixa-2" id="modernizar">
+  <div class="wrap">
+    <h2 class="t" data-rv>Por que modernizar: do banco de dados à forma de atualizar</h2>
+    <p class="lede" data-rv>O SIGA de hoje trabalhou bem por muito tempo, e a associação tem muito a agradecer a quem o construiu e cuidou dele, por vontade própria. Chegou a hora de modernizar tudo de uma vez, para ele continuar servindo a AJUBEMGE nos próximos anos.</p>
+
+    <div class="comp" role="table" aria-label="Comparativo entre o SIGA de hoje e o pacote">
+      <div class="comp-cab" role="row"><span></span><b class="hoje-t" role="columnheader">Hoje, o SIGA antigo</b><b class="dep-t" role="columnheader">Depois, com o pacote</b></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">Servidor</span>
+        <div class="hoje" role="cell"><b>Windows 2000</b>A Microsoft encerrou o suporte e as atualizações de segurança em 2010. Se a máquina parar, não há peça nem sistema para trocar com segurança.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>Servidor na nuvem</b>Acaba o risco do Windows 2000. A equipe trabalha de casa, sem depender de uma máquina antiga na sede.</div></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">Banco de dados</span>
+        <div class="hoje" role="cell"><b>Firebird 2.5</b>Versão antiga, que não recebe mais atualizações: a última, a 2.5.9, é de 2019.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>PostgreSQL 17</b>Um dos bancos mais usados do mundo, gratuito e sem licença, com suporte até 2029 para a versão de hoje.<a class="nota-ref" href="#suporte">Como funcionam essas datas</a></div></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">O sistema por dentro</span>
+        <div class="hoje" role="cell"><b>Delphi</b>Tecnologia com cada vez menos profissionais no mercado. O sistema dependeu de uma única pessoa, que o fez voluntariamente. Nosso agradecimento: ele serviu bem, e agora é hora de modernizar.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>C# e .NET 10</b>Tecnologia da Microsoft, uma das mais usadas em sistemas de empresa, com muitos profissionais no mercado e suporte oficial até 2028 para a versão de hoje.<a class="nota-ref" href="#suporte">Como funcionam essas datas</a></div></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">Acesso de casa</span>
+        <div class="hoje" role="cell"><b>Só por VPN</b>O acesso passa pelo computador de uma funcionária.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>Pela internet, sem VPN</b>Conexão criptografada, com usuário, senha e segunda senha. Nenhum computador da sede precisa ficar ligado.</div></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">Atualização</span>
+        <div class="hoje" role="cell"><b>Manual</b>Copiar a pasta, apagar, colocar a nova e restaurar o backup. É arriscado e dá trabalho.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>Instalador simples</b>Um programa instala a versão nova, troca a antiga sem deixar restos e mantém os arquivos de conexão.</div></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">Backup</span>
+        <div class="hoje" role="cell"><b>Existe backup</b>A associação tem a sua cópia de segurança.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>Automático, com restauração testada</b>Guardado fora da sede e conferido: a tela de Backup lê o arquivo inteiro antes de dizer “realizado com sucesso”.</div></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">Ligação com o site e o app</span>
+        <div class="hoje" role="cell"><b>Uma ilha</b>O SIGA antigo (Delphi, Firebird 2.5, servidor Windows 2000 na sede) é isolado. Ligar um app ou um site a ele é difícil e arriscado.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>Mesma base, se aprovarem também o site e o app</b>Se a AJUBEMGE aprovar também o site e o app, os três usam o mesmo tipo de banco (PostgreSQL) e o mesmo servidor na nuvem, e o que está no cadastro do SIGA pode aparecer no app, no site e no painel.</div></div>
+    </div>
+
+    <div class="suporte" id="suporte" data-rv>
+      <h3>2028 e 2029 não são datas de vencimento</h3>
+      <div class="suporte-col">
+        <div class="velho"><b>O antigo é o oposto</b>
+          <p>Windows 2000, Firebird 2.5 e Delphi pararam no tempo. Não têm para onde subir sem refazer tudo.</p>
+          <p>É exatamente o que estamos fazendo agora, uma vez só.</p></div>
+        <div class="novo"><b>O pacote continua se renovando</b>
+          <p>Essas datas valem para as versões de hoje: .NET 10 até 2028 e PostgreSQL 17 até 2029. As tecnologias continuam. A Microsoft lança uma versão nova do .NET com suporte longo a cada 2 anos, e o PostgreSQL ganha uma versão por ano, cada uma com 5 anos de suporte.</p>
+          <p><b>Subir para a versão nova é atualização, não sistema novo:</b> é o mesmo sistema, sem refazer nada e sem comprar de novo. Essa atualização faz parte da manutenção mensal. Por isso o sistema fica sempre numa versão com suporte.</p></div>
+      </div>
+    </div>
+
+    <h3 class="sub-t" data-rv>O que o estudo do sistema mostrou</h3>
+    <p class="lede" data-rv style="font-size:1.05rem">Para refazer o SIGA, estudamos cada tela por dentro. Como em qualquer sistema dessa idade, apareceram alguns pontos de atenção. Nenhum é culpa de quem usa: são limites da tecnologia da época.</p>
+    <div class="atencao">
+      <div class="at" data-rv><span class="hoje"><b>A ficha com foto não grava a alteração.</b></span><span class="dep">Depois da virada para o PostgreSQL, a ficha com foto grava normalmente.</span></div>
+      <div class="at" data-rv><span class="hoje"><b>Quando duas pessoas gravam ao mesmo tempo, vale a última, sem aviso.</b></span><span class="dep">Se outra pessoa alterou a ficha, o SIGA novo avisa em vez de sobrescrever.</span></div>
+      <div class="at" data-rv><span class="hoje"><b>Uma tela aberta por muito tempo pode travar as gravações de outras pessoas.</b></span><span class="dep">As gravações são curtas e não ficam esperando uma tela aberta.</span></div>
+      <div class="at" data-rv><span class="hoje"><b>As senhas ficam legíveis para quem tiver uma cópia do banco.</b></span><span class="dep">Depois da virada, as senhas ficam protegidas: nem quem tiver uma cópia do banco consegue lê-las. Se alguém esquecer a sua, o administrador cadastra uma nova, como hoje.</span></div>
+      <div class="at" data-rv><span class="hoje"><b>Um defeito no arquivo do débito automático pode levar um valor total errado ao banco.</b></span><span class="dep">O arquivo é conferido antes de gravar, e a função só é liberada depois de testada com o banco.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa-ink" id="recebe">
+  <div class="wrap">
+    <h2 class="t" data-rv>O que a AJUBEMGE recebe</h2>
+    <p class="lede" data-rv>Cada item abaixo existe de verdade e pode ser conferido.</p>
+    <div class="numeros" data-rv>
+      <div><b class="num"><span data-cont="23">23</span> de 23</b><span>tabelas e vistas do banco iguais no ensaio da migração</span></div>
+      <div><b class="num" data-cont="1319" data-sep="1">1.319</b><span>consultas de relatórios com resultado idêntico ao do SIGA, numa cópia dos dados reais</span></div>
+      <div><b class="num" data-cont="2123" data-sep="1">2.123</b><span>combinações financeiras com resultado idêntico ao do SIGA</span></div>
+      <div><b class="num">cerca de <span data-cont="3700" data-sep="1">3.700</span></b><span>verificações automáticas a cada versão</span></div>
+    </div>
+    <ul class="recebe-lista lista-ok" data-rv>
+      <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Mesmas funções, campos e regras do SIGA.</b> A equipe não precisa reaprender o trabalho; só ganha uma tela mais clara.</span></li>
+      <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Instalador simples e atualização fácil.</b></span></li>
+      <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Manual do usuário e guia rápido.</b></span></li>
+      <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Documentação técnica completa,</b> para qualquer outra equipe assumir no futuro.</span></li>
+      <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Código no GitHub da própria associação.</b> Ela nunca fica refém de ninguém.</span></li>
+    </ul>
+
+    <h3 class="sub-t claro" data-rv>Como é a troca, sem parar a associação</h3>
+    <ol class="passos escuro" data-rv>
+      <li><span class="dia">Passo 1</span><b>Cópia e ensaio</b><p>Migramos uma cópia do banco e conferimos tabela a tabela. O SIGA de hoje continua funcionando, sem ser tocado.</p></li>
+      <li><span class="dia">Passo 2</span><b>Homologação</b><p>A equipe usa o SIGA novo numa cópia, função por função, com um roteiro, e aprova.</p></li>
+      <li><span class="dia">Passo 3</span><b>Dia da virada</b><p>Combinado com a TI, fora do expediente. Migração final, conferência e aviso à equipe.</p></li>
+      <li><span class="dia">Passo 4</span><b>Primeira semana</b><p>Acompanhamos de perto. O caminho de volta fica aberto até o fim dessa semana, depois de uma cópia restaurada e aprovada.</p></li>
+    </ol>
+    <div class="cta-linha" data-rv><p>Tudo isso, mais o site e o aplicativo, por um preço fechado.</p><a class="btn" href="#investimento">Ver o investimento e o combo</a></div>
+  </div>
+</section>
+
+<!-- PROTEÇÃO DOS DADOS -->
+<section id="protecao">
+  <div class="wrap">
+    <h2 class="t" data-rv>Por que migrar o banco protege os associados</h2>
+    <p class="lede" data-rv>O cadastro guarda CPF, endereço, dados bancários do débito automático e informações de saúde e família dos associados e dos beneficiários. A Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018) pede cuidado com esses dados. Modernizar o banco é parte desse cuidado, e o foco é proteger cada associado.</p>
+    <div class="prot">
+      <div class="pi" data-rv><b>Correções de segurança</b><p>Um sistema com suporte recebe correção quando se descobre uma falha. O Windows 2000 e o Firebird 2.5 não recebem mais nada: cada falha descoberta fica aberta para sempre.</p><span class="sig">Para o associado: seus dados deixam de depender de uma máquina que ninguém mais corrige.</span></div>
+      <div class="pi" data-rv><b>Dados pessoais protegidos</b><p>Os dados mais sensíveis ficam num banco moderno, que a equipe de tecnologia sabe cuidar e atualizar.</p><span class="sig">Para a associação: um passo concreto para cumprir o que a LGPD pede.</span></div>
+      <div class="pi" data-rv><b>Acesso controlado</b><p>O programa entra no banco com um usuário que só mexe nos dados: não pode apagar nem alterar a estrutura. As senhas do banco usam o padrão moderno de proteção.</p><span class="sig">Para a associação: o programa não tem poder para desmontar o banco por engano.</span></div>
+      <div class="pi" data-rv><b>Conexão protegida</b><p>Com o servidor na nuvem, o acesso de casa usa conexão criptografada, sem VPN pelo computador de uma funcionária.</p><span class="sig">Para a equipe: trabalha de casa sem expor os dados no caminho.</span></div>
+      <div class="pi" data-rv><b>Nada fica pela metade</b><p>Cada gravação é tudo ou nada. Se a luz ou a internet cair no meio, nada fica gravado pela metade.</p><span class="sig">Para o associado: a ficha não fica com dados misturados ou incompletos.</span></div>
+      <div class="pi" data-rv><b>Ninguém apaga o trabalho do outro sem saber</b><p>Se duas pessoas alteram a mesma ficha, o sistema avisa em vez de sobrescrever.</p><span class="sig">Para a equipe: nenhuma correção some sem ninguém perceber.</span></div>
+      <div class="pi" data-rv><b>Rastro do que foi feito</b><p>Histórico das alterações de cada ficha e registro de quem fez o quê.</p><span class="sig">Para a associação: dá para saber o que mudou, quando e por quem.</span></div>
+      <div class="pi" data-rv><b>Backup automático, com restauração testada</b><p>Hoje existe backup. No pacote ele fica automático, guardado fora da sede e com a restauração testada.</p><span class="sig">Para o associado: uma falha no computador da sede não leva os dados junto.</span></div>
+      <div class="pi" data-rv><b>Senhas dos usuários</b><p>Depois da virada para o banco novo, as senhas de acesso ao sistema ficam protegidas: nem quem tiver uma cópia do banco consegue lê-las. Se alguém esquecer a sua, o administrador cadastra uma nova, como hoje. É uma melhoria prevista no pacote.</p><span class="sig">Para a associação: uma cópia perdida do banco não entrega as senhas da equipe.</span></div>
+      <div class="pi" data-rv><b>Sem licença paga e sem dono único</b><p>O PostgreSQL é gratuito e aberto, e o código fica no GitHub da associação.</p><span class="sig">Para a associação: nenhuma taxa de licença e nenhuma dependência de uma só pessoa.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SITE + APP -->
+<section class="faixa-2" id="site-app">
+  <div class="wrap">
+    <h2 class="t" data-rv>Site novo e aplicativo para os associados, no mesmo visual</h2>
+    <p class="lede">O site é a porta de entrada da associação. O aplicativo é o que o associado leva no bolso. A equipe publica no painel, uma vez, e a informação aparece nos dois. Ligados ao SIGA (combinado à parte), os dados do associado vêm do cadastro, sem digitar de novo.</p>
+    <div class="partes" data-rv>
+      <div class="tour-abas" id="partes-abas" role="group" aria-label="Partes do pacote">
+        <button data-p="app" aria-pressed="true">Aplicativo</button><button data-p="site" aria-pressed="false">Site</button><button data-p="painel" aria-pressed="false">Painel da equipe</button>
+      </div>
+      <div>
+        <div class="painel-parte on" data-p="app"><div><h3>Aplicativo para associados</h3><p class="sub">Android e iPhone, publicado nas lojas em nome da AJUBEMGE.</p>
+          <ul><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Carteirinha digital com QR Code, que abre sem internet</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Notícias, eventos, fotos, jornal e cursos</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Conversa com a equipe, parecida com a do WhatsApp</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Avisos e notificações para todos ou para um grupo</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Login por CPF, com ativação segura</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Boletos para ver, baixar e copiar o código de barras</li></ul></div>
+          <div><div class="celular"><iframe src="app-demo/index.html" title="Simulação do aplicativo dos associados" loading="lazy"></iframe></div><p class="cel-legenda">Toque nas abas. Simulação com dados fictícios; o visual é uma sugestão.</p></div></div>
+        <div class="painel-parte" data-p="site"><h3>Site público</h3><p class="sub">Novo endereço de apresentação da associação, com letra grande e menu curto.</p>
+          <ul><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Quem somos, equipe e Estatuto para ler e baixar</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Notícias, eventos e agenda com calendário</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Fotos por evento e o jornal mensal para baixar</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Cursos, convênios e livros em PDF</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Associe-se, voluntariado e fale conosco</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Botões para aumentar e diminuir a letra</li></ul></div>
+        <div class="painel-parte" data-p="painel"><h3>Painel administrativo</h3><p class="sub">Onde a equipe publica, atende e acompanha tudo sem pedir ajuda técnica.</p>
+          <ul><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Uma conta para cada pessoa, com perfis de acesso</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Criar, agendar, publicar e tirar do ar conteúdo</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Associados e acessos ao app</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Responder conversas e enviar avisos</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Histórico de quem fez o quê e quando</li><li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Exportação dos dados em planilha, a qualquer momento</li></ul></div>
+      </div>
+    </div>
+    <div class="acessivel" data-rv>
+      <div><b>Letra grande</b><p>O app acompanha o tamanho de letra do celular; o site tem botões para aumentar e diminuir.</p></div>
+      <div><b>Contraste forte</b><p>Texto fácil de ler, linguagem direta e poucas opções em cada tela.</p></div>
+      <div><b>Botões com texto</b><p>Grandes, espaçados, e sempre com o nome escrito. Confirmação antes de ações importantes.</p></div>
+      <div><b>Teste com associados</b><p>Duas rodadas com associados indicados pela AJUBEMGE, antes e depois de programar.</p></div>
+    </div>
+    <div class="prazos"><span class="chip">Prazo do site e do aplicativo: 13 semanas (site na 2ª, app na 5ª)</span></div>
+  </div>
+</section>
+
+<!-- UM FORNECEDOR SÓ -->
+<section id="um-so">
+  <div class="wrap">
+    <h2 class="t" data-rv>Um cadastro só para o SIGA, o app, o site e o painel</h2>
+    <p class="lede" data-rv>Com os três na mesma mão, o associado tem um cadastro só, e o que está no SIGA aparece no app, no site e no painel. Só um fornecedor consegue isso, porque usa o mesmo banco, o mesmo servidor e a mesma equipe.</p>
+    <div class="alterna" role="group" aria-label="Compare"><button data-f="separado" aria-pressed="false">Três fornecedores</button><button data-f="junto" aria-pressed="true">Um fornecedor só</button></div>
+    <div class="fluxo-troca">
+      <div class="diagrama" id="diagrama" role="img" aria-label="Diagrama de como os dados circulam entre SIGA, app, site e painel"></div>
+      <div class="porque" data-rv><b>Por que só um fornecedor faz isso</b><p>Para o app mostrar a carteirinha ou avisar o aniversário, ele precisa ler o cadastro do SIGA. Com três fornecedores, quem faz o site e o app teria de pedir acesso a um sistema que não conhece. Com um só, o banco, o servidor e a equipe são os mesmos, e a ligação é um trabalho nosso, não uma negociação entre empresas.</p></div>
+    </div>
+    <div class="listas2" data-rv>
+      <div class="col2"><h3>Para o associado</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.600 2-2.200 3-2.200s2.400.6 3 2.200M15 10h3M15 13h3"/></svg><div><b>Cadastro único</b><span>Entra no app com o CPF e a matrícula que já estão no SIGA, sem se cadastrar de novo.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/></svg><div><b>Atualiza os próprios dados pelo celular</b><span>Endereço, telefone e e-mail. A equipe confere e aprova no SIGA.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M12 10v10M4 14h16M12 10c-2.500 0-4-1.200-4-2.600S9.500 5 12 8c2.500-3 4-1.200 4 0S14.500 10 12 10z"/></svg><div><b>Parabéns no aniversário</b><span>O app sabe pelo SIGA que é o dia dele e manda a mensagem sozinho.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3 10h18M7 15h4"/></svg><div><b>Carteirinha sempre certa</b><span>Nome, matrícula, foto e situação vêm direto do cadastro.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><div><b>Mensalidades na palma da mão</b><span>Vê o que pagou, o que está em aberto e a 2ª via do recibo.</span></div></li>
+        </ul></div>
+      <div class="col2"><h3>Para a equipe da AJUBEMGE</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><div><b>Nada digitado duas vezes</b><span>O que entra no SIGA já vale no app, no site e no painel.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><div><b>Avisos para o público certo</b><span>Os filtros da consulta avançada viram destinatários: só sócios, pensionistas, por cidade, por tipo de aposentadoria, quem paga por boleto.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v5H4zM17 13h3v5h-3z"/></svg><div><b>Menos telefonemas</b><span>Recibo, situação e mudança de endereço o associado resolve pelo app.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.500"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Eventos e cursos sem retrabalho</b><span>A inscrição já identifica o associado; a lista de presença e as etiquetas saem do cadastro.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><div><b>Números reais no painel</b><span>Associados ativos, novos sócios, mensalidades do mês e quem está em atraso.</span></div></li>
+        </ul></div>
+    </div>
+    <p class="rodape-um" data-rv>A diretoria escolhe quais dessas ligações quer e quando; elas são combinadas à parte e não estão no preço do pacote.</p>
+  </div>
+</section>
+
+<!-- PERGUNTAS DA DIRETORIA -->
+<section class="faixa-2" id="duvidas">
+  <div class="wrap">
+    <h2 class="t" data-rv>Perguntas que a diretoria costuma fazer</h2>
+    <p class="lede" data-rv>Respostas curtas, sem rodeio.</p>
+    <div class="qa" data-rv>
+      <article class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 8-8 9-4.800-1-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><h3>E o SIGA de hoje, para de funcionar?</h3><p>Não. Ele continua funcionando até o dia da troca, e nada se perde: os dados vão todos para o banco novo, conferidos tabela por tabela.</p></article>
+      <article class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>Precisa trocar os computadores?</h3><p>Não. O SIGA novo funciona nos computadores com Windows de hoje, de 32 e de 64 bits.</p></article>
+      <article class="q larga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.500a10 10 0 0 1 14 0M8.500 16a5 5 0 0 1 7 0M12 19.500h.01"/></svg><h3>E se a internet cair?</h3>
+        <p>Como o servidor fica na nuvem, sem internet o SIGA não abre até a conexão voltar. Em troca, tudo o que é gravado fica salvo na nuvem, não no computador.</p>
+        <ul>
+          <li><b>Computador quebrou, foi roubado ou pegou vírus?</b> Nada se perde: é só abrir o SIGA em outra máquina e continuar.</li>
+          <li><b>Mais proteção contra sequestro de arquivos:</b> os dados não estão no computador, então um ataque que sequestra os arquivos da máquina não alcança o cadastro. O risco fica muito menor.</li>
+          <li><b>Internet caiu?</b> É só rotear a internet do celular para o computador e continuar trabalhando no SIGA normalmente.</li>
+        </ul></article>
+      <article class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.500 4.500 0 0 1-.5-9A6 6 0 0 1 18 9.500a4 4 0 0 1-.5 8.500z"/></svg><h3>Quanto custa a nuvem?</h3><p><b>Nós não ganhamos nada com ela:</b> a associação paga direto ao provedor, sem repasse e sem margem nossa. Um único servidor na nuvem roda o SIGA, o site e o aplicativo juntos, por R$ 90 a R$ 150 por mês, o que sai proporcionalmente mais barato do que ter um servidor para cada sistema. Qualquer aumento passa antes pela diretoria. As lojas de aplicativo (Apple, US$ 99 por ano; Google, US$ 25 uma vez) e o domínio do site também são custos de terceiros. <a href="#nuvem-vale">Veja abaixo por que a nuvem vale cada real.</a></p></article>
+      <article class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.500 19a1.500 1.500 0 0 0 1.300 2h12.400a1.500 1.500 0 0 0 1.300-2L14 9V3M7.500 14h9"/></svg><h3>Dá para testar antes de decidir?</h3><p>Sim. Já temos uma versão do SIGA novo funcionando, e estamos à disposição para a equipe experimentar com calma antes de fechar. É uma versão que funciona e que a equipe vai validar, função por função.</p><a class="btn mini" href="#aceite">Quero testar o SIGA novo</a></article>
+    </div>
+    <div class="nuvem" id="nuvem-vale" data-rv>
+      <h3>Por que a nuvem vale cada real</h3>
+      <p class="gratis"><b>Nós não ganhamos nada com a nuvem.</b> A associação paga direto ao provedor, sem repasse e sem margem nossa.</p>
+      <p class="troca-t">Não é um gasto novo: é uma troca de gastos.</p>
+      <div class="comp-cab" role="row"><span></span><b class="hoje-t" role="columnheader">Servidor na sede</b><b class="dep-t" role="columnheader">Nuvem</b></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">Energia</span>
+        <div class="hoje" role="cell"><b>Servidor da sede ligado 24 horas</b>Só de luz, algo na casa de R$ 100 por mês. É uma estimativa e varia com a máquina.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>Já incluída</b>A energia do servidor está no valor da nuvem.</div></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">A máquina</span>
+        <div class="hoje" role="cell"><b>O Windows 2000 vai precisar ser trocado</b>Uma máquina nova para a sede, com licença de sistema e no-break, custaria alguns milhares de reais de uma vez, e um dia precisaria ser trocada de novo. É uma estimativa.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>Sem máquina para comprar</b>O provedor cuida do equipamento e o renova.</div></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">Hospedagem do site</span>
+        <div class="hoje" role="cell"><b>Hospedagem paga à parte</b>A associação já paga uma hospedagem para o site.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>Pode deixar de ser necessária</b>O site novo roda no mesmo servidor. O e-mail da associação é visto à parte.</div></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">Segurança</span>
+        <div class="hoje" role="cell"><b>Uma sala na sede</b>Sem energia de reserva, refrigeração e proteção contra incêndio e roubo, e sem atualizações de segurança do provedor.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>Segurança de centro de dados</b>Energia de reserva, refrigeração, proteção contra incêndio e roubo e atualizações de segurança do provedor.</div></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">Backup</span>
+        <div class="hoje" role="cell"><b>Depende de alguém lembrar</b>Copiar para um HD ou um pendrive.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>Automático, fora da sede</b>Sem depender de ninguém lembrar.</div></div>
+      <div class="cr" data-rv role="row"><span class="tema" role="rowheader">Acesso</span>
+        <div class="hoje" role="cell"><b>VPN e computador ligado</b>Depende do computador de uma funcionária ligado.</div>
+        <div class="seta" aria-hidden="true"><i></i></div>
+        <div class="depois" role="cell"><b>De casa, sem VPN</b>A equipe trabalha de casa e a diretoria consulta de onde estiver.</div></div>
+      <div class="fatos">
+        <div><b>Cerca de R$ 3 a R$ 5 por dia</b><span>para o SIGA, o site e o aplicativo juntos.</span></div>
+        <div><b>Dados no Brasil</b><span>Servidor em São Paulo, o que ajuda no cuidado com a LGPD.</span></div>
+        <div><b>Cresce ou diminui conforme a necessidade</b><span>Sempre com aprovação da diretoria antes de qualquer aumento.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTIMENTO -->
+<section class="faixa-ink sobre-escuro" id="investimento">
+  <div class="wrap">
+    <h2 class="t" data-rv>Investimento</h2>
+    <p class="lede" data-rv>Preço fechado por parte. A mensalidade só começa depois da última parcela: enquanto as parcelas estão em andamento, nada é cobrado à parte.</p>
+
+    <div class="pacotes">
+      <article class="pac" data-rv>
+        <h3>SIGA completo</h3>
+        <div class="preco num">R$ 8.000</div>
+        <div class="pg">4 parcelas de R$ 2.000, uma por mês</div>
+        <div class="mes num">Mensalidade de R$ 300, só depois da 4ª parcela (no 5º mês)</div>
+        <ul class="lista-ok">
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>O sistema novo, com as telas e funções do SIGA de hoje</li>
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Modernização do banco, de Firebird para PostgreSQL</li>
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Servidor na nuvem montado por nós (aluguel pago direto ao provedor), com trabalho de casa sem VPN</li>
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Homologação com a equipe</li>
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Treinamento e manual</li>
+        </ul>
+      </article>
+      <article class="pac" data-rv style="--d:.1s">
+        <h3>Site + aplicativo</h3>
+        <div class="preco num">R$ 12.000</div>
+        <div class="pg">até 6 parcelas de R$ 2.000</div>
+        <div class="mes num">Mensalidade de R$ 500, só depois da última parcela</div>
+        <ul class="lista-ok">
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Site público novo, com letra grande</li>
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Aplicativo para associados, Android e iPhone</li>
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Painel administrativo da equipe</li>
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Testes com associados e envio às lojas</li>
+          <li><svg class="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Treinamento e manual</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="ajustes" data-rv>
+      <b>Durante as parcelas, o sistema é ajustado ao jeito de vocês trabalharem.</b>
+      <p>Nesses meses, qualquer mudança visual que a equipe pedir e a criação de novas funcionalidades pedidas pela equipe são feitas sem nenhum valor adicional. Isso vale para o SIGA e para o site e o aplicativo.</p>
+    </div>
+
+    <div class="tl-bloco" data-rv>
+      <h3>Como fica mês a mês, contratando separado</h3>
+      <div class="tl" id="tl-separado"></div>
+    </div>
+
+    <div class="mercado" data-rv>
+      <h3>Para ter uma referência</h3>
+      <p>Como referência, o mercado cobraria algo entre <b class="num">R$ 150 mil e R$ 250 mil</b> pelo pacote do SIGA. Aqui, o SIGA completo sai por R$ 8.000.</p>
+      <p class="fonte-mercado">Referência de mercado: estimativa nossa, não uma cotação de terceiros.</p>
+    </div>
+
+    <div class="a-parte" data-rv>
+      <div><b>Custos pagos direto aos provedores</b><p>Estes custos são de terceiros e não entram no nosso preço. <strong>Servidor na nuvem:</strong> um único servidor roda o SIGA, o site e o aplicativo juntos, por R$ 90 a R$ 150 por mês, o que sai proporcionalmente mais barato do que um servidor para cada sistema. Qualquer aumento passa antes pela diretoria. <strong>Lojas de aplicativos:</strong> Apple, US$ 99 por ano; Google, US$ 25 uma vez. E o domínio do site. A AJUBEMGE paga diretamente a cada provedor, sem repasse. <a href="#nuvem-vale">Por que a nuvem vale cada real</a>.</p></div>
+      <div><b>No SIGA completo</b><p>A montagem do servidor na nuvem está incluída no pacote do SIGA, junto com a modernização do banco, a homologação, o treinamento e o manual. O aluguel do servidor é pago direto ao provedor, como ao lado. A atualização para versões novas do .NET e do PostgreSQL fica dentro da mensalidade.</p></div>
+    </div>
+
+    <div class="combo" id="combo" data-rv>
+      <h3>Fechando os três: SIGA, site e aplicativo</h3>
+      <p class="lede" style="margin-bottom:26px">Com um fornecedor só, cada parte fica mais barata e a mensalidade total cai.</p>
+      <div class="combo-grade">
+        <div class="cl"><span class="cn">SIGA completo<small>4 parcelas de R$ 1.750</small></span><span class="antes num" style="--i:0">R$ 8.000</span><span class="agora num">R$ 7.000</span></div>
+        <div class="cl"><span class="cn">Site + aplicativo<small>até 6 parcelas</small></span><span class="antes num" style="--i:1">R$ 12.000</span><span class="agora num">R$ 10.000</span></div>
+        <div class="cl tot"><span class="cn">Implantação, total</span><span class="antes num" style="--i:2">R$ 20.000</span><span class="agora num">R$ 17.000</span></div>
+        <div class="cl mens"><span class="cn">Mensalidade única<small>começa depois de tudo pago</small></span><span class="antes num" style="--i:3">R$ 800</span><span class="agora num">R$ 500</span></div>
+      </div>
+      <div class="economia">
+        <div><b class="num">R$ 3.000</b><span>a menos na implantação</span></div>
+        <div><b class="num">R$ 300</b><span>a menos por mês (R$ 3.600 a cada 12 meses)</span></div>
+        <div class="soma"><b class="num">R$ 6.600</b><span>de economia somando a implantação e os primeiros 12 meses de mensalidade</span></div>
+      </div>
+      <div class="tl-bloco claro" data-rv>
+        <h4>Mês a mês, no pacote completo</h4>
+        <div class="tl" id="tl-combo"></div>
+      </div>
+      <p class="fonte-mercado" style="margin:18px 0 0">Durante as parcelas, mudanças visuais e novas funcionalidades pedidas pela equipe não têm valor adicional.</p>
+      <a class="btn" href="#aceite" style="margin-top:22px">Quero o pacote completo</a>
+    </div>
+    <div class="vale" id="vale" data-rv>
+      <h3>Por que vale o investimento</h3>
+      <p class="lede">Cada real tem destino claro. Em quatro frentes:</p>
+      <div class="vale-grade">
+        <article><small>1 · O SIGA</small><b class="num">Menos de 6%</b><p class="gr">do valor de mercado: R$ 8.000 por um trabalho que o mercado avalia em R$ 150 mil a R$ 250 mil (estimativa nossa).</p>
+          <ul><li>Sistema refeito e banco modernizado e migrado</li><li>Servidor montado na nuvem, treinamento e manual</li><li>4 meses de ajustes e funções novas, sem custo</li></ul>
+          <p class="dia">Nas parcelas: R$ 2.000 por mês durante 4 meses, cerca de R$ 66 por dia.</p></article>
+        <article><small>2 · Fechar os três</small><b class="num">R$ 10.200</b><p class="gr">de economia em 2 anos, em vez de contratar separado.</p>
+          <ul><li>R$ 3.000 a menos na implantação (R$ 20.000 por R$ 17.000)</li><li>R$ 300 a menos por mês (R$ 800 por R$ 500), ou R$ 3.600 por ano</li><li>Conta: R$ 3.000 + 24 meses × R$ 300</li><li>E ainda o cadastro único, em <a href="#um-so">Um cadastro só</a></li></ul></article>
+        <article><small>3 · A nuvem</small><b class="num">R$ 3 a R$ 5 por dia</b><p class="gr">para o SIGA, o site e o aplicativo juntos, sem margem nossa.</p>
+          <ul><li>Troca energia, máquina nova e hospedagem do site por um valor só</li><li>Backup fora da sede e segurança de centro de dados</li></ul>
+          <p class="dia"><a href="#nuvem-vale">Veja por que a nuvem vale cada real</a></p></article>
+        <article><small>4 · Modernizar agora</small><b class="num">Uma vez só</b><p class="gr">sai mais barato do que esperar.</p>
+          <ul><li>O servidor com Windows 2000 vai precisar ser trocado de qualquer jeito</li><li>O sistema antigo não recebe mais correções</li><li>Cada ano a mais aumenta o risco e o custo da troca</li></ul></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONDIÇÕES -->
+<section id="condicoes">
+  <div class="wrap">
+    <h2 class="t" data-rv>Condições</h2>
+    <p class="lede" data-rv>Tudo o que a diretoria precisa saber antes de decidir, em linguagem direta.</p>
+    <div class="cond">
+      <div class="l" data-rv><b>Pagamento do SIGA</b><p>4 parcelas de R$ 2.000, uma por mês. No pacote completo, o SIGA sai por R$ 7.000, em 4 parcelas de R$ 1.750.</p></div>
+      <div class="l" data-rv><b>Pagamento do site e do aplicativo</b><p>Até 6 parcelas de R$ 2.000, sem juros: a primeira na assinatura e as demais a cada 30 dias. Quem preferir pode pagar em menos parcelas. No pacote completo, são R$ 10.000 em até 6 parcelas.</p></div>
+      <div class="l" data-rv><b>Mensalidades</b><p>R$ 300 pelo SIGA, que só começa depois da 4ª parcela, no 5º mês. R$ 500 pelo site e aplicativo, depois da última parcela. No pacote completo, uma única mensalidade de R$ 500, depois de tudo pago. Nada é cobrado à parte enquanto as parcelas estão em andamento. Sem fidelidade; podem ser canceladas com 30 dias de aviso.</p></div>
+      <div class="l" data-rv><b>O que a mensalidade cobre</b><p>Atualizações, segurança, correção de falhas e suporte, e também a atualização para versões novas do .NET e do PostgreSQL. Por isso o sistema fica sempre numa versão com suporte.</p></div>
+      <div class="l" data-rv><b>Ajustes sem custo</b><p>Durante os meses das parcelas, qualquer mudança visual e qualquer funcionalidade nova pedida pela equipe são feitas sem valor adicional. O sistema é ajustado ao jeito de vocês trabalharem.</p></div>
+      <div class="l" data-rv><b>Validade desta proposta</b><p>Válida por <b data-validade>30 dias</b>, contados da data de envio.</p></div>
+      <div class="l" data-rv><b>Prazos</b><p>Site e aplicativo: 13 semanas, com o site na 2ª e o aplicativo na 5ª. SIGA: depende da data da homologação com a equipe e da data da virada, combinada com a TI.</p></div>
+      <div class="l" data-rv><b>Garantia e propriedade</b><p>90 dias de garantia depois da versão final do site e do aplicativo, sem custo. Código, contas e dados ficam em nome da AJUBEMGE.</p></div>
+      <div class="l" data-rv><b>Ligação entre os sistemas</b><p>Ligar o SIGA ao site e ao aplicativo é um passo à parte, a combinar com a diretoria. Não está incluído nos preços acima.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACEITE E CONTATO -->
+<section class="faixa-ink aceite" id="aceite">
+  <div class="wrap">
+    <div data-rv>
+      <h2 class="t">Vamos fechar?</h2>
+      <p class="lede">Escolha o que a diretoria quer contratar e envie por e-mail ou WhatsApp. É só uma mensagem para combinarmos o contrato: nada é assinado nem pago agora.</p>
+      <div class="contato" style="margin-top:34px">
+        <div class="linha"><small>Responsável · contato principal</small><b style="font-size:1.6rem;display:block">Matheus Barros</b></div>
+        <div class="linha"><small>E-mail</small><a href="mailto:matheusbarrosdesousaa@gmail.com">matheusbarrosdesousaa@gmail.com</a></div>
+        <div class="linha"><small>Telefone e WhatsApp</small><a href="https://wa.me/5531994458035">(31) 99445-8035</a></div>
+        <p style="font-size:.95rem">Igor Costa, também no desenvolvimento, atende pelo mesmo contato.</p>
+      </div>
+    </div>
+    <form class="form-aceite" id="aceite-form" onsubmit="return false" data-rv style="--d:.1s">
+      <h3>O que a AJUBEMGE quer contratar</h3>
+      <label class="op"><input type="radio" name="ac" value="tudo" checked><span>SIGA + site + aplicativo<small>R$ 17.000 + R$ 500 por mês</small></span></label>
+      <label class="op"><input type="radio" name="ac" value="siga"><span>Só o SIGA completo<small>R$ 8.000 + R$ 300 por mês</small></span></label>
+      <label class="op"><input type="radio" name="ac" value="app"><span>Só site + aplicativo<small>R$ 12.000 + R$ 500 por mês</small></span></label>
+      <p style="font-size:.9rem;color:var(--tinta-2);margin:10px 0 4px;font-weight:600">Proposta válida por <span data-validade>30 dias</span>.</p>
+      <a class="btn" id="ac-mail" href="#">Enviar por e-mail</a>
+      <a class="btn sec" id="ac-zap" href="#">Enviar por WhatsApp</a>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="rodape"><div class="wrap"><span>Matheus Barros e Igor Costa · Belo Horizonte, dezembro de 2026</span><span>Proposta para a diretoria da AJUBEMGE</span></div></footer>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* iframes das demonstrações: escala do computador, tamanho natural no celular */
+function ajusta(){
+  $$('.moldura').forEach(m=>{
+    const f=m.querySelector('iframe'),[w,h]=m.dataset.escala.split('x').map(Number),cw=m.clientWidth||m.parentElement.clientWidth;
+    if(cw<560){m.style.height='640px';f.style.width=cw+'px';f.style.height='640px';f.style.transform='none';}
+    else{const e=cw/w;m.style.height=(h*e)+'px';f.style.width=w+'px';f.style.height=h+'px';f.style.transform='scale('+e+')';}
+  });
+}
+addEventListener('resize',ajusta);addEventListener('load',ajusta);ajusta();
+
+/* movimento: a classe "anim" vem do <head>
+<meta name="robots" content="noindex, nofollow"> e só existe se a pessoa não pediu menos movimento */
+const anim=document.documentElement.classList.contains('anim');
+if(anim){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  $$('[data-rv]').forEach(e=>io.observe(e));
+}
+function fmtN(el,n){return el.dataset.sep?n.toLocaleString('pt-BR'):String(n);}
+function conta(el){
+  const alvo=+el.dataset.cont,t0=performance.now(),dur=1500;
+  (function passo(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmtN(el,p<1?Math.round(alvo*e):alvo);if(p<1)requestAnimationFrame(passo);})(t0);
+}
+if(anim){
+  $$('[data-cont]').forEach(el=>el.textContent=fmtN(el,0));
+  const ioN=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('[data-cont]',e.target).forEach(conta);ioN.unobserve(e.target);}}),{threshold:.4});
+  $$('.numeros').forEach(n=>ioN.observe(n));
+}
+function fade(){$$('iframe').forEach(f=>{if(f.dataset.fd)return;f.dataset.fd=1;if(!anim)return;f.classList.add('fade');const ok=()=>f.classList.add('pronto');f.addEventListener('load',ok);setTimeout(ok,1800);});}
+fade();
+
+/* linhas do tempo dos pagamentos (mês 1 = mês da assinatura) */
+function monta(id,dados){
+  let i=0,h='<p class="tl-leg">Os números são os meses depois da assinatura.</p><div class="tl-meses" aria-hidden="true">'+[1,2,3,4,5,6,7,8].map(n=>'<span>'+(n===8?'8+':n)+'</span>').join('')+'</div>';
+  dados.forEach(l=>{
+    h+='<div><div class="tl-rot">'+l.rot+'</div><div class="tl-pista">'+l.segs.map(s=>'<div class="bar '+s[3]+'" style="grid-column:'+s[0]+'/'+(s[1]+1)+';--i:'+(i++)+'">'+s[2]+'</div>').join('')+'</div>';
+    if(l.aj)h+='<div class="tl-pista"><div class="bar aj" style="grid-column:'+l.aj[0]+'/'+(l.aj[1]+1)+';--i:'+(i++)+'">Ajustes e funções novas, sem valor adicional</div></div>';
+    h+='</div>';
+  });
+  $('#'+id).innerHTML=h;
+}
+monta('tl-separado',[
+  {rot:'SIGA completo',segs:[[1,4,'4 parcelas de R$ 2.000','p'],[5,8,'R$ 300 por mês','m']],aj:[1,4]},
+  {rot:'Site + aplicativo',segs:[[1,6,'até 6 parcelas de R$ 2.000','p'],[7,8,'R$ 500 por mês','m']],aj:[1,6]}]);
+monta('tl-combo',[
+  {rot:'SIGA completo',segs:[[1,4,'4 parcelas de R$ 1.750','p']],aj:[1,4]},
+  {rot:'Site + aplicativo',segs:[[1,6,'até 6 parcelas','p']],aj:[1,6]},
+  {rot:'Mensalidade única, depois de tudo pago',segs:[[7,8,'R$ 500 por mês','m']]}]);
+
+/* passeio pelo SIGA */
+const tf=$('#tour-frame');
+$$('#tour-abas button').forEach(b=>b.onclick=()=>{
+  $$('#tour-abas button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const extra={relatorios:'&gerar=1&rel=aniversariantes',mensalidades:'&nova=1'}[b.dataset.t]||'';
+  tf.src='siga-demo/index.html?pular=1'+extra+'#'+b.dataset.t;$('#tour-abrir').href='siga-demo/index.html?pular=1'+extra+'#'+b.dataset.t;
+});
+
+function alterna(){}
+/* partes do site e app */
+$$('#partes-abas button').forEach(b=>b.onclick=()=>{
+  $$('#partes-abas button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('.painel-parte').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.p));
+});
+
+/* diagrama: um fornecedor só */
+const D={
+ separado:`<svg viewBox="0 0 520 330" aria-hidden="true"><g font-size="17" text-anchor="middle">
+  <rect x="20" y="20" width="150" height="70" rx="14" fill="#FBE0DC" stroke="#B3261E" stroke-width="2.5"/><text x="95" y="62" fill="#141A3F">SIGA</text>
+  <rect x="185" y="20" width="150" height="70" rx="14" fill="#FBE0DC" stroke="#B3261E" stroke-width="2.5"/><text x="260" y="62" fill="#141A3F">Site</text>
+  <rect x="350" y="20" width="150" height="70" rx="14" fill="#FBE0DC" stroke="#B3261E" stroke-width="2.5"/><text x="425" y="62" fill="#141A3F">Aplicativo</text>
+  <g stroke="#B3261E" stroke-width="2.5" stroke-dasharray="6 6" fill="none"><path d="M95 90v80"/><path d="M260 90v80"/><path d="M425 90v80"/></g>
+  <rect x="20" y="170" width="150" height="54" rx="12" fill="#fff" stroke="#141A3F" stroke-width="2"/><text x="95" y="203" fill="#141A3F">Fornecedor 1</text>
+  <rect x="185" y="170" width="150" height="54" rx="12" fill="#fff" stroke="#141A3F" stroke-width="2"/><text x="260" y="203" fill="#141A3F">Fornecedor 2</text>
+  <rect x="350" y="170" width="150" height="54" rx="12" fill="#fff" stroke="#141A3F" stroke-width="2"/><text x="425" y="203" fill="#141A3F">Fornecedor 3</text>
+  <text x="260" y="276" fill="#B3261E" font-size="18" font-weight="800">O mesmo associado é digitado três vezes</text>
+  <text x="260" y="304" fill="#4B55AD" font-size="15">e cada um responde só pela sua parte</text></g></svg>`,
+ junto:`<svg viewBox="0 0 520 330" aria-hidden="true"><g font-size="17" text-anchor="middle">
+  <rect x="150" y="14" width="220" height="82" rx="16" fill="#141A3F"/><text x="260" y="50" fill="#F5C227" font-weight="800" font-size="20">SIGA</text><text x="260" y="76" fill="#E8ECF8" font-size="14">cadastro único do associado</text>
+  <g stroke="#1F5C4A" stroke-width="3" fill="none"><path d="M200 96L95 168"/><path d="M260 96V168"/><path d="M320 96L425 168"/></g>
+  <g fill="#1F5C4A"><path d="M95 168l-12-4 5 11z"/><path d="M260 168l-6-10h12z"/><path d="M425 168l12-4-5 11z"/></g>
+  <rect x="20" y="174" width="150" height="62" rx="14" fill="#DCEBE4" stroke="#1F5C4A" stroke-width="2.5"/><text x="95" y="210" fill="#141A3F">Aplicativo</text>
+  <rect x="185" y="174" width="150" height="62" rx="14" fill="#DCEBE4" stroke="#1F5C4A" stroke-width="2.5"/><text x="260" y="210" fill="#141A3F">Painel</text>
+  <rect x="350" y="174" width="150" height="62" rx="14" fill="#DCEBE4" stroke="#1F5C4A" stroke-width="2.5"/><text x="425" y="210" fill="#141A3F">Site</text>
+  <text x="260" y="282" fill="#1F5C4A" font-size="18" font-weight="800">Abre caminho para cadastrar uma vez só</text>
+  <text x="260" y="308" fill="#4B55AD" font-size="15">e um só fornecedor responde por tudo</text></g></svg>`};
+function diag(k){$('#diagrama').innerHTML=D[k];}
+$$('.alterna').forEach(g=>{if(g.getAttribute('aria-label')==='Compare')$$('button',g).forEach(b=>b.onclick=()=>{$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));diag(b.dataset.f);});});
+diag('junto');
+
+/* validade: troque o número aqui, num só lugar (aparece em Condições e no Aceite) */
+const VALIDADE_DIAS=30;
+$$('[data-validade]').forEach(e=>e.textContent=VALIDADE_DIAS+' dias');
+
+/* portfólio: seletor de projetos + carrossel de prints (texto do portfolio.html; prints reais) */
+const IMG='assets/portfolio/';
+const PROJ=[
+ {id:'treino',dir:'meutreino',nome:'MeuTreino',setor:'Aplicativo de celular',lay:'b',cor:'#F79443',fundo:'#0B0B0B',txt:'#F4F4F4',mut:'#BDBDBD',on:'#0B0B0B',
+  pitch:'Um aplicativo de treino para o celular: mostra o treino do dia, anima cada exercício, marca as séries, cronometra o descanso e guarda o progresso. Instala pelo navegador, sem loja.',
+  chips:['Aplicativo de celular (PWA)','Telas grandes','Uma ação por vez'],
+  hl:[['Treino do dia','Mostra o treino recomendado e cada exercício, com a animação do movimento.'],['Séries e descanso','Toque na série para marcar; o descanso começa a contar sozinho.'],['Progresso','Gráfico da carga ao longo dos treinos.']],
+  fotos:[['01-hoje.png','Hoje: o treino recomendado'],['02-treino-do-dia.png','Treino do dia, com a barra de progresso'],['03-exercicio.png','Exercício, com a animação do movimento'],['04-progresso.png','Progresso da carga'],['05-fichas.png','Fichas de treino']]},
+ {id:'ambtec',nome:'Ambtec',setor:'Ambiental',lay:'b',cor:'#1E3A6E',fundo:'#FFFFFF',txt:'#14213D',mut:'#3F4C6B',on:'#FFFFFF',dest:'#A3E635',
+  pitch:'Classificação de resíduos sólidos pela ABNT NBR 10004:2024, do código da Lista Geral de Resíduos até o laudo assinado em PDF. O técnico segue os passos da norma e o sistema faz a conta e diz o que falta.',
+  chips:['Vue 3','Vuetify','Node + Express','TypeScript','PostgreSQL','Docker'],
+  hl:[['A norma vira fluxo','Passo 1 a 4 (POPs, critérios físico-químicos e substâncias perigosas), com resultado ao vivo e a lista do que impede concluir.'],['Laudo emitido pelo sistema','PDF com QR code, memorial de cálculo e página pública de validação.'],['Multiempresa','Clientes, projetos, pontos de amostragem, equipe e papéis, com administração para a equipe Ambtec.']],
+  fotos:[['01-inicio.webp','Início: busca na LGR e afazeres'],['02-classificacoes.webp','Lista de classificações'],['03-processo-de-classificacao.webp','Processo de classificação (Passos 1 a 4)'],['04-laudos-emitidos.webp','Laudos emitidos'],['05-laudo-pagina-publica.webp','Página pública do laudo'],['06-laudo-pdf-pagina-1.webp','Laudo em PDF, página 1'],['07-laudo-pdf-pagina-2.webp','Laudo em PDF, conclusão']]},
+ {id:'gs',dir:'global-sourcing',nome:'Global Sourcing',setor:'Comércio exterior',lay:'a',cor:'#1D4ED8',fundo:'#EEF3FF',txt:'#12214F',mut:'#3A4A7A',on:'#FFFFFF',dest:'#B45309',
+  pitch:'Gestão de processos de importação que substituiu a planilha da operação: processos, itens cotados, fabricantes, follow-ups e prazos num quadro só, com dashboards de vendas e comissão.',
+  chips:['React','Node','TypeScript','PostgreSQL','Caddy','Docker'],
+  hl:[['Afazeres do dia','Tela inicial com atrasados, follow-ups de hoje e deadlines de oferta.'],['Quadro por fase','Oferta, Pedido e Logística, com regras de cor configuráveis como no Excel.'],['Dashboards','Vendas por mês, por grupo de produto e por cliente, com exportação em CSV.']],
+  fotos:[['01-inicio.webp','Início: atrasados, hoje e deadlines'],['02-processos-internacionais.webp','Processos internacionais por fase'],['03-quadro.webp','Quadro por status'],['04-processo-detalhe.webp','Ficha do processo'],['05-agenda.webp','Agenda da equipe'],['06-dashboard-relatorio-de-vendas.webp','Dashboard de vendas']]},
+ {id:'sh',dir:'startup-hub',nome:'Startup Hub',setor:'Banco de dados',lay:'b',cor:'#3B82F6',fundo:'#0F1A2E',txt:'#EAF0FF',mut:'#A9B8D9',on:'#0F1A2E',
+  pitch:'Plataforma interna de uma consultoria de banco de dados: cadastra os clientes, gera o pacote de monitoração (Mimir, exporters, vmagent e Grafana) e produz relatórios mensais de Oracle, SQL Server, Linux e Windows.',
+  chips:['Python · FastAPI','React','MongoDB','Prometheus/Mimir','Grafana','Docker'],
+  hl:[['Cadastro único, pacote pronto','O sistema monta o docker-compose, os coletores, os dashboards e as regras de alerta de cada cliente.'],['Relatórios que concluem','Cada seção diz o estado (crítico, atenção, normal) e cita o número e a data.'],['Agenda automática','Relatórios gerais todo mês, enviados por e-mail, com histórico.']],
+  fotos:[['03-tipos-de-relatorio.webp','Tipos de relatório'],['04-relatorios-automaticos.webp','Relatórios automáticos'],['05-relatorio-oracle.webp','Relatório geral Oracle'],['06-relatorio-oracle-data-guard.webp','Relatório Oracle: Data Guard'],['07-relatorio-sql-server.webp','Relatório geral SQL Server']]},
+ {id:'muninn',nome:'Muninn',setor:'Observabilidade',lay:'a',cor:'#8B7CF6',fundo:'#0B0B12',txt:'#F1F1F8',mut:'#B0B0C6',on:'#0B0B12',
+  pitch:'A nova geração do Startup Hub: um agente em Go roda na rede do cliente, coleta Oracle, SQL Server, PostgreSQL e MySQL, e a plataforma mostra o agora, dispara alertas e faz o “Raio-X” de cada banco.',
+  chips:['NestJS','React + Vite','Go','PostgreSQL','Grafana Mimir','Playwright'],
+  hl:[['Mural ao vivo','Críticos, avisos, bancos sem coleta e silenciados, com modo TV.'],['Painéis por banco','Sessões, esperas, bloqueios, armazenamento, replicação e segurança.'],['Raio-X','Retratos de segurança, tabelas, índices e integridade, com os achados.']],
+  fotos:[['01-primeiros-passos.webp','Primeiros passos da conta'],['02-mural.webp','Mural de monitoração'],['03-painel-do-banco.webp','Painel geral do banco'],['04-alertas.webp','Alertas ao vivo'],['05-raio-x.webp','Raio-X do banco'],['06-novo-relatorio.webp','Novo relatório']]}
+];
+const SVG_SETA_E='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',SVG_SETA_D='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const imgSrc=(p,f)=>IMG+(p.dir||p.id)+'/'+f[0];
+let projAtual=0,kAtual=0;
+function estilo(p){return `--c:${p.cor};--f:${p.fundo};--t:${p.txt};--m:${p.mut};--on:${p.on};--d:${p.dest||p.cor}`;}
+function pintaProj(i,anima){
+  projAtual=i;kAtual=0;const p=PROJ[i];
+  $$('#port-abas button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  const slides=p.fotos.map((f,k)=>`<figure class="slide" aria-hidden="${k?'true':'false'}"><img src="${imgSrc(p,f)}" alt="${f[1]}" decoding="async" draggable="false"></figure>`).join('');
+  $('#port-painel').innerHTML=`<div class="proj${anima?' troca':''}" data-id="${p.id}" data-lay="${p.lay}" style="${estilo(p)}">
+    <div class="proj-info">
+      <span class="setor">${p.setor}</span>
+      <h3>${p.nome}</h3>
+      <p class="pitch">${p.pitch}</p>
+      <ul class="dest">${p.hl.map(h=>`<li><b>${h[0]}</b><span>${h[1]}</span></li>`).join('')}</ul>
+      <div class="chips">${p.chips.map(c=>`<span class="tec">${c}</span>`).join('')}</div>
+    </div>
+    <div class="car" role="group" aria-roledescription="carrossel" aria-label="Telas de ${p.nome}" tabindex="0">
+      <div class="car-vista"><div class="car-trilho">${slides}</div>
+        <button class="car-seta pv" aria-label="Tela anterior">${SVG_SETA_E}</button><button class="car-seta nx" aria-label="Próxima tela">${SVG_SETA_D}</button>
+        <span class="car-amplia">Toque ou clique para ampliar</span></div>
+      <div class="car-pe"><span class="car-leg" aria-live="polite"></span><span class="car-pontos">${p.fotos.map((f,k)=>`<button aria-label="Ir para a tela ${k+1}"></button>`).join('')}</span></div>
+      <p class="aviso-sim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Telas com dados simulados — nenhum dado de cliente é exibido.</p>
+    </div></div>`;
+  ligaCarrossel($('#port-painel .car'),i);
+}
+function ligaCarrossel(car,i){
+  const p=PROJ[i],n=p.fotos.length,trilho=$('.car-trilho',car),vista=$('.car-vista',car),pontos=$$('.car-pontos button',car);
+  function vai(k){kAtual=(k+n)%n;trilho.style.transform='translateX('+(-kAtual*100)+'%)';
+    $$('.slide',car).forEach((s,j)=>s.setAttribute('aria-hidden',j!==kAtual));
+    pontos.forEach((b,j)=>b.setAttribute('aria-current',j===kAtual));
+    $('.car-leg',car).textContent=p.fotos[kAtual][1]+' · '+(kAtual+1)+' de '+n;}
+  $('.pv',car).onclick=()=>vai(kAtual-1);$('.nx',car).onclick=()=>vai(kAtual+1);
+  pontos.forEach((b,j)=>b.onclick=()=>vai(j));
+  car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){vai(kAtual-1);e.preventDefault();}else if(e.key==='ArrowRight'){vai(kAtual+1);e.preventDefault();}});
+  /* arrastar (celular) e clicar para ampliar */
+  let x0=null,dx=0,moveu=false;
+  vista.addEventListener('pointerdown',e=>{if(e.target.closest('.car-seta'))return;x0=e.clientX;dx=0;moveu=false;});
+  vista.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>8){moveu=true;trilho.classList.add('arrasta');trilho.style.transform='translateX(calc('+(-kAtual*100)+'% + '+dx+'px))';}});
+  const solta=()=>{if(x0===null)return;trilho.classList.remove('arrasta');const largura=vista.clientWidth;
+    if(moveu&&Math.abs(dx)>Math.min(60,largura/5))vai(kAtual+(dx<0?1:-1));else vai(kAtual);x0=null;};
+  vista.addEventListener('pointerup',solta);vista.addEventListener('pointercancel',solta);
+  vista.addEventListener('click',e=>{if(e.target.closest('.car-seta')||moveu){moveu=false;return;}abreLb(i,kAtual);});
+  vai(0);
+}
+$('#port-abas').innerHTML=PROJ.map((p,i)=>`<button role="tab" aria-selected="false" data-i="${i}" style="--c:${p.cor};--dest:${p.dest||p.cor}"><i class="ponto" aria-hidden="true"></i><span><b>${p.nome}</b><small>${p.setor}</small></span></button>`).join('');
+$$('#port-abas button').forEach(b=>b.onclick=()=>{if(+b.dataset.i!==projAtual)pintaProj(+b.dataset.i,true);});
+pintaProj(+(new URLSearchParams(location.search).get('proj')||0),false);
+/* ampliar os prints em tela cheia, com setas */
+let lbI=0,lbK=0;
+function abreLb(i,k){lbI=i;lbK=k;mostraLb();$('#lb').hidden=false;$('#lb .x').focus();}
+function mostraLb(){const p=PROJ[lbI],f=p.fotos[lbK];$('#lbimg').src=imgSrc(p,f);$('#lbimg').alt=f[1];$('#lbcap').textContent=p.nome+' · '+f[1]+' · '+(lbK+1)+' de '+p.fotos.length;}
+$('#lb').addEventListener('click',e=>{const n=PROJ[lbI].fotos.length;
+  if(e.target.closest('.nx')){lbK=(lbK+1)%n;mostraLb();}else if(e.target.closest('.pv')){lbK=(lbK-1+n)%n;mostraLb();}else if(e.target.closest('.x')||!e.target.closest('figure'))$('#lb').hidden=true;});
+document.addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='Escape')$('#lb').hidden=true;if(e.key==='ArrowRight')$('#lb .nx').click();if(e.key==='ArrowLeft')$('#lb .pv').click();});
+
+/* aceite: só monta o texto da mensagem; nada é enviado pela página */
+const TXT={tudo:'SIGA + site + aplicativo (R$ 17.000 + R$ 500 por mês)',siga:'só o SIGA completo (R$ 8.000 + R$ 300 por mês)',app:'só site + aplicativo (R$ 12.000 + R$ 500 por mês)'};
+function aceite(){const v=$('input[name="ac"]:checked').value,m='Olá, Matheus e Igor. A diretoria da AJUBEMGE quer conversar sobre contratar: '+TXT[v]+'. Vamos combinar o contrato.';
+  $('#ac-mail').href='mailto:matheusbarrosdesousaa@gmail.com?subject='+encodeURIComponent('Proposta AJUBEMGE: quero fechar')+'&body='+encodeURIComponent(m);
+  $('#ac-zap').href='https://wa.me/5531994458035?text='+encodeURIComponent(m);}
+$$('input[name="ac"]').forEach(i=>i.onchange=aceite);aceite();
+
+/* menu em telas estreitas */
+const mb=$('#menu-btn'),mn=$('#menu');
+function fechaMenu(){mn.classList.remove('aberto');mb.setAttribute('aria-expanded','false');}
+mb.onclick=()=>{const a=mn.classList.toggle('aberto');mb.setAttribute('aria-expanded',a);};
+$$('#menu a').forEach(a=>a.addEventListener('click',fechaMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fechaMenu();});
+/* leitura e seção atual */
+const barra=$('#leitura'),links=$$('.barra nav a'),secs=links.map(a=>$(a.getAttribute('href')));
+function rola(){const h=document.documentElement,p=scrollY/(h.scrollHeight-innerHeight||1);barra.style.width=(p*100)+'%';
+  let at=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)at=i;});links.forEach((a,i)=>a.setAttribute('aria-current',i===at));}
+addEventListener('scroll',rola,{passive:true});rola();
+const solo=new URLSearchParams(location.search).get('solo');if(solo){const st=document.createElement('style');st.textContent='main>section:not(#'+solo+'){display:none!important}.barra{position:static}section{padding-top:48px}';document.head.appendChild(st);}
+})();
+</script>
+</body>
+</html>

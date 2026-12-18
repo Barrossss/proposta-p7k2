@@ -1,0 +1,52 @@
+/* Paleta da AJUBEMGE: azul do logotipo #3A4192 (tons para faixas, cabeçalhos e botões), fundo claro frio e uma cor de apoio dourada (#F5C227) só nos botões de ação e destaques. Botões em pílula, cartões de 16 px, filete fino e letra grande. */
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:200 800;font-display:swap;src:url("fonts/atkinson-hyperlegible-next-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:200 800;font-display:swap;src:url("fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Algarismos sem o zero cortado por barra (a Atkinson só tem zero cortado): só os dígitos 0 a 9 vêm de uma fonte do próprio computador. */
+@font-face{font-family:"Algarismos";font-weight:100 599;size-adjust:103%;src:local("Segoe UI"),local("SegoeUI"),local("Helvetica Neue"),local("HelveticaNeue"),local("Roboto"),local("Arial");unicode-range:U+0030-0039}
+@font-face{font-family:"Algarismos";font-weight:600 900;size-adjust:103%;src:local("Segoe UI Bold"),local("SegoeUI-Bold"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Arial Bold"),local("Arial-BoldMT");unicode-range:U+0030-0039}
+
+:root{
+  --curva:cubic-bezier(.2,.8,.2,1);
+  --papel:#F6F8FD; --papel-2:#E8ECF8; --cartao:#FFFFFF;
+  --tinta:#141A3F; --tinta-2:#40476A; --linha:#D3DAEE; --linha-forte:#9FA9D2;
+  --azul:#3A4192; --azul-2:#2B3278; --azul-fundo:#232A6E; --azul-claro:#E3E7F8;
+  --apoio:#F5C227;
+  --pinho:#1F5C4A; --pinho-claro:#DCEBE4;
+  --alerta:#B3261E; --alerta-claro:#FBE0DC;
+  --ambar:#7A4E00; --ambar-claro:#FFEDB3;
+  --r:16px; --r-grande:24px; --pilula:40px;
+  --fonte:"Algarismos","Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font:20px/1.5 var(--fonte);color:var(--tinta);background:var(--papel);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font:inherit;font-variant-numeric:lining-nums}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+h1,h2,h3{font-weight:800;letter-spacing:-.015em;line-height:1.12;text-wrap:balance}
+p,li{text-wrap:pretty}
+a{color:var(--azul);text-underline-offset:.2em;text-decoration-thickness:.08em}
+::selection{background:var(--apoio);color:var(--tinta)}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:6px}
+.sobre-escuro :focus-visible{outline-color:#fff}
+img,svg{max-width:100%}
+.num{font-variant-numeric:tabular-nums lining-nums}
+[hidden]{display:none!important}
+
+/* botões: pílula, alvo grande */
+.btn{font:inherit;font-weight:700;font-size:1rem;letter-spacing:.01em;border:0;border-radius:var(--pilula);min-height:56px;padding:0 28px;background:var(--apoio);color:var(--tinta);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .15s var(--curva),background .2s,box-shadow .2s}
+.btn:hover{background:#FFD65C}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:transparent;box-shadow:inset 0 0 0 2px var(--tinta);color:var(--tinta)}
+.btn.sec:hover{background:var(--papel-2)}
+.btn.mini{min-height:44px;padding:0 18px;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:1.2em;height:1.2em;flex:none}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:3px 12px;font-size:.85rem;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--linha-forte);background:transparent;color:var(--tinta-2)}
+.chip.ok{background:var(--pinho-claro);color:var(--pinho);box-shadow:none}
+.chip.laranja{background:var(--azul-claro);color:var(--azul);box-shadow:none}
+/* marca de pendência: o que está a preencher ou a confirmar precisa saltar aos olhos */
+.pend{display:inline-flex;align-items:center;gap:6px;background:var(--ambar-claro);color:var(--ambar);border:2px dashed #C99A1E;border-radius:10px;padding:2px 10px;font-size:.82rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

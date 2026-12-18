@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App AJUBEMGE · simulação · dados fictícios</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+html{font-size:16px;height:100%;background:var(--papel)}
+body{height:100%;margin:0;display:flex;flex-direction:column;overflow:hidden;background:var(--papel)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px;border-radius:10px}
+.topo{background:var(--azul);color:#fff;padding:12px 16px 18px;flex:none;border-radius:0 0 26px 26px}
+.topo .linha{display:flex;align-items:center;gap:12px}
+.topo .logo{height:38px;width:auto;background:#fff;border-radius:10px;padding:4px 7px;flex:none}
+.topo h1{font-size:1.05rem;flex:1}
+.topo small{display:block;color:#C9D0F3;font-weight:600;font-size:.84rem;margin-top:2px}
+.topo .oi{margin-top:14px;font-size:1.3rem;font-weight:800;line-height:1.15}
+.telas{flex:1;min-height:0;overflow:auto;padding:16px 16px 8px}
+.tela{display:none}.tela.on{display:block;animation:ent .28s var(--curva) both}
+@keyframes ent{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cart{background:var(--azul-fundo);color:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.18);margin-top:-4px}
+.cart .t{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B9C2EE}
+.cart .nome{font-size:1.2rem;font-weight:800;margin:10px 0 2px}
+.cart .dados{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:.78rem;color:#D4DAF5}
+.cart .dados b{display:block;color:#fff;font-size:.92rem}
+.cart .rod{display:flex;align-items:center;gap:14px;margin-top:14px}
+.qr{width:96px;height:96px;background:#fff;border-radius:12px;padding:7px;flex:none}
+.qr svg{display:block;width:100%;height:100%}
+.cart .rod p{font-size:.78rem;color:#D4DAF5;font-weight:600}
+.sit{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:var(--pinho-claro);color:var(--pinho);font-weight:800;font-size:.76rem;padding:3px 10px;border-radius:12px}
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px 16px;margin-top:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.cartao h2{font-size:1rem;margin-bottom:8px}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--linha)}
+.item:first-of-type{border-top:0;padding-top:8px}
+.item .d{padding:4px;width:46px;height:50px;border-radius:12px;background:var(--azul-claro);color:var(--azul);display:grid;place-items:center;text-align:center;font-weight:800;font-size:1.1rem;line-height:1;flex:none}
+.item .d small{display:block;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+.item b{display:block;font-size:.95rem;line-height:1.2}
+.item span{font-size:.8rem;color:var(--tinta-2);font-weight:600}
+.item .ic{width:46px;height:46px;border-radius:12px;background:var(--azul-claro);display:grid;place-items:center;flex:none}
+.item .ic svg{width:24px;height:24px;fill:none;stroke:var(--azul);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{width:100%;margin-top:12px}
+.aviso{font-size:.84rem;color:var(--tinta-2);font-weight:700;text-align:center;margin:12px 0 4px}
+.tab{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--linha);flex:none;padding:6px 6px 10px}
+.tab button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px;font-weight:800;font-size:.72rem;color:var(--tinta-2);border-radius:12px}
+.tab button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab button:hover{background:#F3F5FD}
+.tab button[aria-selected="true"]{color:var(--azul)}
+.tab button[aria-selected="true"] svg{stroke:var(--azul)}
+.tab button[aria-selected="true"]::after{content:"";width:22px;height:4px;border-radius:2px;background:var(--apoio)}
+.bolha{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.92rem;font-weight:600;margin:8px 0}
+.bolha.eu{background:var(--azul);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bolha.eq{background:var(--azul-claro);border-bottom-left-radius:4px}
+.btn.sec{background:transparent;box-shadow:inset 0 0 0 2px var(--tinta)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--azul-fundo);color:#fff;font-weight:700;font-size:.82rem;padding:10px 16px;border-radius:12px;max-width:88%;text-align:center}
+.toast[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+<meta name="robots" content="noindex, nofollow">
+  <div class="linha"><img class="logo" src="../assets/logo.png" alt="Logotipo da AJUBEMGE"><h1>AJUBEMGE<small>Aplicativo do associado</small></h1></div>
+  <p class="oi" id="oi">Bom dia, Ana</p>
+</header>
+
+<main class="telas">
+  <section class="tela on" id="t-cartao" aria-label="Carteirinha">
+    <div class="cart">
+      <div class="t"><span>Carteirinha</span><span class="sit">● Em dia</span></div>
+      <p class="nome">Ana Exemplo Moreira</p>
+      <div class="dados"><div>Matrícula<b>1001</b></div><div>Desde<b>05/2001</b></div></div>
+      <div class="rod"><div class="qr" aria-hidden="true"><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="#141A3F" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM1 1v5h5V1zm14 0v5h5V1zM1 15v5h5v-5zM2 2h3v3H2zm14 0h3v3h-3zM2 16h3v3H2zM8 0h2v2H8zm3 1h2v2h-2zM8 4h1v3H8zm3 2h2v1h-2zM9 8h3v2H9zm4 1h2v2h-2zm4-1h3v1h-3zM0 9h3v2H0zm4 1h3v1H4zm3 2h3v2H7zm5 2h2v3h-2zm3 0h3v2h-3zm4 1h2v2h-2zM8 16h3v2H8zm4 3h4v2h-4zm5-1h3v3h-3z"/></svg></div><p>Mostre este código na portaria e nos eventos. Abre sem internet.</p></div>
+    </div>
+    <div class="cartao"><h2>Próximo evento</h2>
+      <div class="item"><div class="d"><div>14<small>jan</small></div></div><div><b>Almoço de confraternização</b><span>Sede da associação · 12h</span></div></div>
+      <button class="btn" data-aviso="Confirmar presença: o associado confirma em um toque.">Confirmar presença</button></div>
+  </section>
+
+  <section class="tela" id="t-noticias" aria-label="Notícias">
+    <div class="cartao" style="margin-top:0"><h2>Notícias da associação</h2>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></div><div><b>Assembleia geral em fevereiro</b><span>Edital e pauta para ler · 15 dez</span></div></div>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></div><div><b>Novo site e aplicativo no ar</b><span>Veja o que muda para você · 10 dez</span></div></div>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></div><div><b>Boletim de novembro</b><span>Para ler e baixar · 01 dez</span></div></div></div>
+    <div class="cartao"><h2>Fotos e eventos</h2><div class="item"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="12" cy="12" r="3.5"/></svg></div><div><b>Encontro anual</b><span>24 fotos · álbum da associação</span></div></div></div>
+  </section>
+
+  <section class="tela" id="t-boletos" aria-label="Boletos">
+    <div class="cartao" style="margin-top:0"><h2>Seus boletos</h2>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg></div><div><b>Janeiro de 2027 · R$ 93,00</b><span>Vence em 10/01 · em aberto</span></div></div>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div><b>Dezembro de 2026 · R$ 93,00</b><span>Pago em 10/12</span></div></div>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div><b>Novembro de 2026 · R$ 93,00</b><span>Pago em 10/11</span></div></div>
+      <button class="btn" data-aviso="Código de barras copiado. (simulação: nada foi copiado)">Copiar código de barras</button>
+      <button class="btn sec" data-aviso="O boleto abriria em PDF para ver e baixar. (simulação)">Ver e baixar o boleto</button></div>
+    <p class="aviso">Exemplo com dados fictícios. A ligação com o cadastro do SIGA é um passo à parte.</p>
+  </section>
+
+  <section class="tela" id="t-conversa" aria-label="Conversa">
+    <div class="cartao" style="margin-top:0"><h2>Conversa com a equipe</h2>
+      <p class="bolha eu">Bom dia! Como atualizo meu telefone?</p>
+      <p class="bolha eq">Bom dia, Ana! Você pode mandar o número novo aqui mesmo. Já atualizamos no cadastro.</p>
+      <p class="bolha eu">Obrigada!</p>
+      <button class="btn" data-aviso="Escrever mensagem: o associado digita e envia. (simulação)">Escrever mensagem</button></div>
+  </section>
+</main>
+<p class="toast" id="toast" role="status" hidden></p>
+
+<nav class="tab" role="tablist" aria-label="Menu do aplicativo">
+  <button role="tab" aria-selected="true" data-t="cartao"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>Carteirinha</button>
+  <button role="tab" aria-selected="false" data-t="noticias"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Notícias</button>
+  <button role="tab" aria-selected="false" data-t="boletos"><svg viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg>Boletos</button>
+  <button role="tab" aria-selected="false" data-t="conversa"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Conversa</button>
+</nav>
+<script>
+(function(){
+const $$=(s)=>[...document.querySelectorAll(s)];
+const t=new URLSearchParams(location.search).get('t')||location.hash.slice(1)||'cartao';
+function ir(id){if(!document.getElementById('t-'+id))id='cartao';$$('.tela').forEach(s=>s.classList.toggle('on',s.id==='t-'+id));$$('.tab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));document.querySelector('.telas').scrollTop=0;}
+$$('.tab button').forEach(b=>b.onclick=()=>ir(b.dataset.t));
+let tt;$$('[data-aviso]').forEach(b=>b.onclick=()=>{const e=document.getElementById('toast');e.textContent=b.dataset.aviso;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500);});
+ir(t);
+})();
+</script>
+</body>
+</html>
