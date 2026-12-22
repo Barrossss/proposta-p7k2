@@ -57,8 +57,8 @@ h3{font-size:1.25rem}
 @keyframes sobe{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .janela-demo{border-radius:20px;overflow:hidden;background:var(--azul);box-shadow:0 22px 48px rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.18);border:1px solid var(--tinta)}
 .janela-demo .cab{display:flex;align-items:center;gap:8px;padding:9px 14px;color:#D4DAF5;font-size:.78rem;font-weight:700}
-.janela-demo .cab .abrir{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--apoio);color:var(--tinta);font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:16px;text-decoration:none;white-space:nowrap;transition:background-color .15s,transform .12s var(--curva)}
-.janela-demo .cab .abrir:hover{background:#FFD65C}.janela-demo .cab .abrir:active{transform:scale(.97)}
+.janela-demo .cab .abrir{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--azul);font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:16px;text-decoration:none;white-space:nowrap;transition:background-color .15s,transform .12s var(--curva)}
+.janela-demo .cab .abrir:hover{background:var(--azul-claro)}.janela-demo .cab .abrir:active{transform:scale(.97)}
 .janela-demo .cab .abrir svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .janela-demo .cab .titulo{flex:1;text-align:center;margin:0 8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .janela-demo .cab .tb{display:flex;gap:6px}
@@ -138,7 +138,7 @@ h3{font-size:1.25rem}
 .alterna button[aria-pressed="true"]{background:var(--azul);color:#fff}
 .alterna button[data-f="separado"]{color:var(--alerta)}.alterna button[data-f="junto"]{color:var(--pinho)}
 .alterna button[data-f="separado"][aria-pressed="true"]{background:var(--alerta);color:#fff}.alterna button[data-f="junto"][aria-pressed="true"]{background:var(--pinho);color:#fff}
-.faixa-ink .alterna{background:#2F3890}.faixa-ink .alterna button{color:#F4F6FF}.faixa-ink .alterna button[aria-pressed="true"]{background:var(--apoio);color:var(--tinta)}
+.faixa-ink .alterna{background:#2F3890}.faixa-ink .alterna button{color:#F4F6FF}.faixa-ink .alterna button[aria-pressed="true"]{background:#fff;color:var(--azul)}
 .cenario{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
 .cenario .caixas{display:grid;gap:14px}
 .no{background:#fff;border:2px solid var(--tinta);border-radius:16px;padding:16px 20px;font-weight:800;display:flex;justify-content:space-between;gap:12px;align-items:center}
@@ -221,10 +221,10 @@ h3{font-size:1.25rem}
 .tela-m .cont span{display:block;border-radius:4px;height:8px}
 .tela-m .t1{width:60%;height:10px!important}.tela-m .l1{width:90%}.tela-m .l2{width:75%}.tela-m .l3{width:82%}.tela-m .bt{width:34px;height:14px!important;border-radius:7px!important;margin-top:2px}
 .mini.claro .tela-m{background:var(--papel);border-color:var(--alerta)}
-.mini.claro .cont span{background:#C9D0EA}.mini.claro .t1{background:var(--tinta)}.mini.claro .bt{background:var(--apoio)}
+.mini.claro .cont span{background:#C9D0EA}.mini.claro .t1{background:var(--tinta)}.mini.claro .bt{background:var(--azul)}
 .mini.escuro .tela-m{background:#141A3F;border-color:var(--pinho)}
 .mini.escuro .lat{background:#0E1230}
-.mini.escuro .cont span{background:#3A4380}.mini.escuro .t1{background:#E8ECF8}.mini.escuro .bt{background:var(--apoio)}
+.mini.escuro .cont span{background:#3A4380}.mini.escuro .t1{background:#E8ECF8}.mini.escuro .bt{background:#8E97E0}
 @media (max-width:1000px){.ex-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.modo-escuro{grid-template-columns:1fr}}
 @media (max-width:640px){.ex-grade{grid-template-columns:1fr}.ex-bloco{padding:18px 16px}.par{flex-direction:column;align-items:stretch}.mini.claro{order:0}.tela-m{width:100%}}
 .nuvem{margin-top:34px;background:#fff;border:1px solid var(--linha);border-radius:24px;padding:30px 32px}
@@ -322,8 +322,9 @@ h3{font-size:1.25rem}
 .lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%}.lb .nx{right:16px;top:50%}
 
 /* preços */
-.faixa-ink a.btn{color:var(--tinta)}
+.faixa-ink a.btn{background:#fff;color:var(--azul)}.faixa-ink a.btn:hover{background:var(--azul-claro)}
 .faixa-ink a.btn.sec{color:var(--tinta)}
+.faixa-ink .combo a.btn,.faixa-ink .form-aceite a.btn{background:var(--azul);color:#fff}.faixa-ink .combo a.btn:hover,.faixa-ink .form-aceite a.btn:hover{background:var(--azul-2)}.faixa-ink .form-aceite a.btn.sec{background:transparent;color:var(--tinta)}
 .pacotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
 .pac{background:#1B2160;border:1.5px solid #4B55AD;border-radius:24px;padding:26px}
 .pac h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
@@ -1170,7 +1171,7 @@ const D={
   <text x="260" y="276" fill="#B3261E" font-size="18" font-weight="800">O mesmo associado é digitado três vezes</text>
   <text x="260" y="304" fill="#4B55AD" font-size="15">e cada um responde só pela sua parte</text></g></svg>`,
  junto:`<svg viewBox="0 0 520 330" aria-hidden="true"><g font-size="17" text-anchor="middle">
-  <rect x="150" y="14" width="220" height="82" rx="16" fill="#141A3F"/><text x="260" y="50" fill="#F5C227" font-weight="800" font-size="20">SIGA</text><text x="260" y="76" fill="#E8ECF8" font-size="14">cadastro único do associado</text>
+  <rect x="150" y="14" width="220" height="82" rx="16" fill="#141A3F"/><text x="260" y="50" fill="#F6E7B0" font-weight="800" font-size="20">SIGA</text><text x="260" y="76" fill="#E8ECF8" font-size="14">cadastro único do associado</text>
   <g stroke="#1F5C4A" stroke-width="3" fill="none"><path d="M200 96L95 168"/><path d="M260 96V168"/><path d="M320 96L425 168"/></g>
   <g fill="#1F5C4A"><path d="M95 168l-12-4 5 11z"/><path d="M260 168l-6-10h12z"/><path d="M425 168l12-4-5 11z"/></g>
   <rect x="20" y="174" width="150" height="62" rx="14" fill="#DCEBE4" stroke="#1F5C4A" stroke-width="2.5"/><text x="95" y="210" fill="#141A3F">Aplicativo</text>
