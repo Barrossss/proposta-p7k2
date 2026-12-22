@@ -32,14 +32,14 @@ h3{font-size:1.25rem}
 .menu-btn{display:none;font:inherit;font-weight:800;font-size:.9rem;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:23px;border:1.5px solid var(--linha-forte);background:#fff;color:var(--tinta);cursor:pointer}
 .menu-btn svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 @media (max-width:1280px){.barra .nome{display:none}}
-@media (max-width:1040px){
+@media (max-width:1200px){
   .barra .wrap{justify-content:space-between}
   .menu-btn{display:inline-flex;margin-left:auto}
   .barra nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#fff;padding:8px 18px 14px;border-bottom:1px solid var(--linha);box-shadow:0 14px 24px rgba(0,0,0,.16)}
   .barra nav.aberto{display:flex}
   .barra nav a{font-size:1.05rem;padding:14px 12px;border-radius:12px}
 }
-.barra nav a{color:var(--tinta);text-decoration:none;font-weight:700;font-size:.9rem;padding:11px 14px;border-radius:20px;white-space:nowrap}
+.barra nav a{color:var(--tinta);text-decoration:none;font-weight:700;font-size:.9rem;padding:11px 9px;border-radius:20px;white-space:nowrap}
 .barra nav a:hover,.barra nav a[aria-current="true"]{background:var(--azul);color:#fff}
 .barra .btn{min-height:46px;font-size:.9rem;padding:0 20px;flex:none}
 .leitura{position:absolute;left:0;bottom:-1px;height:3px;background:var(--apoio);width:0}
@@ -194,6 +194,39 @@ h3{font-size:1.25rem}
 .q ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .q li{background:var(--papel);border-radius:14px;padding:14px 16px;color:var(--tinta-2);font-weight:600;font-size:.97rem}
 .q li b{display:block;color:var(--tinta);margin-bottom:2px}
+#extras{padding-top:20px}
+#extras .lede{max-width:60ch;margin-bottom:26px}
+.ex-bloco{border-radius:24px;padding:24px 26px;margin-top:22px}
+.ex-bloco.ja{background:var(--pinho-claro);border:1px solid #B9D8C9}
+.ex-bloco.entrega{background:var(--ambar-claro);border:1px solid #E8CF7A}
+.ex-cab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:18px;color:var(--tinta);font-weight:700}
+.ex-tag{display:inline-block;border-radius:var(--pilula);padding:6px 16px;font-weight:800;font-size:1rem}
+.ex-tag.ok{background:var(--pinho);color:#fff}
+.ex-tag.prep{background:var(--ambar);color:#fff}
+.ex-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ex{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px 18px;border:1px solid rgba(0,0,0,.06)}
+.ex svg{flex:none;width:44px;height:44px;padding:10px;border-radius:14px;stroke:var(--pinho);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ja .ex svg{background:var(--pinho-claro)}
+.entrega .ex svg{background:var(--ambar-claro);stroke:var(--ambar)}
+.ex b{display:block;font-size:1.05rem;color:var(--tinta);margin-bottom:2px}
+.ex span{color:var(--tinta-2);font-weight:600;font-size:.95rem}
+.modo-escuro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;margin-top:18px;background:#fff;border-radius:18px;padding:18px 22px}
+.modo-escuro p{color:var(--tinta-2);font-weight:600}.modo-escuro p b{display:block;color:var(--tinta);font-size:1.1rem;margin-bottom:4px}
+.par{display:flex;gap:14px;align-items:center}
+.mini{margin:0;text-align:center}.mini figcaption{margin-top:6px;font-size:.85rem;font-weight:800}
+.mini.claro figcaption{color:var(--alerta)}.mini.escuro figcaption{color:var(--pinho)}
+.tela-m{display:flex;width:170px;height:108px;border-radius:12px;overflow:hidden;border:3px solid var(--linha-forte)}
+.tela-m .lat{width:34px;background:var(--azul)}
+.tela-m .cont{flex:1;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tela-m .cont span{display:block;border-radius:4px;height:8px}
+.tela-m .t1{width:60%;height:10px!important}.tela-m .l1{width:90%}.tela-m .l2{width:75%}.tela-m .l3{width:82%}.tela-m .bt{width:34px;height:14px!important;border-radius:7px!important;margin-top:2px}
+.mini.claro .tela-m{background:var(--papel);border-color:var(--alerta)}
+.mini.claro .cont span{background:#C9D0EA}.mini.claro .t1{background:var(--tinta)}.mini.claro .bt{background:var(--apoio)}
+.mini.escuro .tela-m{background:#141A3F;border-color:var(--pinho)}
+.mini.escuro .lat{background:#0E1230}
+.mini.escuro .cont span{background:#3A4380}.mini.escuro .t1{background:#E8ECF8}.mini.escuro .bt{background:var(--apoio)}
+@media (max-width:1000px){.ex-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.modo-escuro{grid-template-columns:1fr}}
+@media (max-width:640px){.ex-grade{grid-template-columns:1fr}.ex-bloco{padding:18px 16px}.par{flex-direction:column;align-items:stretch}.mini.claro{order:0}.tela-m{width:100%}}
 .nuvem{margin-top:34px;background:#fff;border:1px solid var(--linha);border-radius:24px;padding:30px 32px}
 .nuvem h3{font-size:1.7rem;margin-bottom:12px}
 .nuvem .gratis{background:var(--azul-claro);border:1px solid #C3CBF0;border-radius:16px;padding:14px 20px;font-weight:600;font-size:1.05rem}
@@ -546,7 +579,7 @@ h3{font-size:1.25rem}
   <div class="wrap">
     <span class="nome">Matheus Barros · Igor Costa</span>
     <nav id="menu" aria-label="Seções da proposta">
-      <a href="#somos">Quem somos</a><a href="#portfolio">Portfólio</a><a href="#siga">O SIGA novo</a><a href="#modernizar">Modernizar</a><a href="#site-app">Site e app</a><a href="#duvidas">Perguntas</a><a href="#investimento">Investimento</a>
+      <a href="#somos">Quem somos</a><a href="#portfolio">Portfólio</a><a href="#siga">O SIGA novo</a><a href="#extras">Além do SIGA</a><a href="#modernizar">Modernizar</a><a href="#site-app">Site e app</a><a href="#duvidas">Perguntas</a><a href="#investimento">Investimento</a>
     </nav>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     <a class="btn mini" href="#aceite">Quero fechar</a>
@@ -643,6 +676,46 @@ h3{font-size:1.25rem}
         </ul></div>
     </div>
     <div class="selo-estado" data-rv><span class="chip laranja">Cerca de 91% implementado</span><span class="chip">0% homologado</span><span style="font-weight:600;color:var(--tinta-2)">Dizemos assim porque é o estado real: quase pronto, falta a equipe validar.</span></div>
+  </div>
+</section>
+
+<!-- ALÉM DO SIGA DE HOJE -->
+<section id="extras">
+  <div class="wrap">
+    <h2 class="t" data-rv>Além do SIGA de hoje</h2>
+    <p class="lede" data-rv>Além de fazer o mesmo trabalho, o SIGA novo traz cuidados que o sistema antigo não tinha. Separamos o que já funciona do que estamos preparando para a versão de entrega.</p>
+    <div class="ex-bloco ja" data-rv>
+      <div class="ex-cab"><span class="ex-tag ok">Já no SIGA novo</span><span>Já funciona na versão que a equipe vai validar.</span></div>
+      <div class="ex-grade">
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-14 5 14M6 14h6M16 19l3-8 3 8M17 16.5h4"/></svg><div><b>Texto ajustável</b><span>100%, 115% e 130%, para quem enxerga com dificuldade.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>“Aguardando o banco de dados…”</b><span>Aviso quando uma gravação demora, para ninguém achar que travou.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3zM12 10v4M12 17h.01"/></svg><div><b>Ficha alterada por outra pessoa</b><span>O sistema avisa, em vez de apagar o trabalho dela.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><div><b>Lembrete de backup</b><span>Aparece ao entrar, na época de fazer a cópia.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg><div><b>Planilhas e PDF do próprio programa</b><span>Sem depender do Excel ou do Word.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 17h6"/></svg><div><b>“Página x de y” nos relatórios</b><span>Todo relatório impresso sai numerado.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.500"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><div><b>Datas conferidas</b><span>Não aceita data incompleta nem ano de dois algarismos.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12v6c0 1.700 3.600 3 8 3"/><path d="M15 19l2 2 4-4"/></svg><div><b>Backup conferido</b><span>Restauração sem risco para o banco em uso.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><div><b>Instalador simples</b><span>Guarda as configurações e os documentos da pessoa.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.500 7 4 4 4v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg><div><b>Manual e guia rápido</b><span>Para consultar quando surgir uma dúvida.</span></div></article>
+      </div>
+    </div>
+    <div class="ex-bloco entrega" data-rv>
+      <div class="ex-cab"><span class="ex-tag prep">Na versão de entrega</span><span>Em preparo: ainda não está na versão que mostramos.</span></div>
+      <div class="ex-grade">
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.500" cy="10" r="1"/><circle cx="12" cy="7.500" r="1"/><circle cx="15.500" cy="10" r="1"/></svg><div><b>Visual com as cores da AJUBEMGE</b><span>Logotipo da associação e ícone na barra de tarefas.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg><div><b>Abertura animada</b><span>Transições suaves entre as telas.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="4"/><path d="M12 7v3"/></svg><div><b>Rolagem suave</b><span>Movimento suave ao rolar as telas.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></svg><div><b>Área “Configurações”</b><span>Reúne as opções de pouco uso.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><div><b>Busca também por CPF</b><span>Para achar o associado de mais um jeito.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg><div><b>Modo escuro</b><span>Ativado num botão em Configurações.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><div><b>Tela de início com atalhos grandes</b><span>Para o que mais se usa.</span></div></article>
+        <article class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/></svg><div><b>Confirmação clara ao gravar</b><span>Você vê que deu certo.</span></div></article>
+      </div>
+      <div class="modo-escuro">
+        <p><b>Como ficará o modo escuro</b> Um botão em Configurações troca o fundo claro por um escuro, mais confortável em ambiente com pouca luz. Desenho ilustrativo; não é a tela real.</p>
+        <div class="par"><figure class="mini claro"><div class="tela-m"><i class="lat"></i><div class="cont"><span class="t1"></span><span class="l1"></span><span class="l2"></span><span class="l3"></span><span class="bt"></span></div></div><figcaption>Modo claro</figcaption></figure><figure class="mini escuro"><div class="tela-m"><i class="lat"></i><div class="cont"><span class="t1"></span><span class="l1"></span><span class="l2"></span><span class="l3"></span><span class="bt"></span></div></div><figcaption>Modo escuro</figcaption></figure></div>
+      </div>
+    </div>
   </div>
 </section>
 
