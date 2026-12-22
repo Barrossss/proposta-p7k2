@@ -1,4 +1,4 @@
-/* Demonstração do SIGA novo. Tudo é fictício e fica só na memória da página. */
+/* Demonstração do SGA Ajubemge. Tudo é fictício e fica só na memória da página. */
 (function(){
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -87,8 +87,8 @@ function listaAss(){
 }
 function ficha(){
   const a=selAss;
-  $('#f-nome').textContent=a.n; $('#f-sub').textContent='Matrícula '+a.m+' · Nascimento '+a.nasc;
-  $('#f-foto').textContent=ini(a.n);$('#f-tags').innerHTML=tagSit(a)+(a.so==='Sim'?'<span class="tag azul">Sócio</span>':'<span class="tag">Não sócio</span>')+(a.tp==='D'?'<span class="tag azul">Débito automático</span>':'')+(a.bl==='Sim'?'<span class="tag alerta">Bloqueio DAC</span>':'')+(a.pe?'<span class="tag ok">Pecúlio</span>':'');
+  $('#f-nome').textContent=a.n; $('#f-sub').innerHTML='Matrícula <b>'+a.m+'</b> · Nascimento '+a.nasc;
+  $('#f-foto').textContent=ini(a.n);$('#f-tags').innerHTML=tagSit(a)+(a.so==='Sim'?'<span class="tag azul">Sócio</span>':'<span class="tag">Não sócio</span>')+(a.tp==='D'?'<span class="tag azul">Pagamento: débito automático</span>':'<span class="tag">Pagamento: outro</span>')+(a.bl==='Sim'?'<span class="tag alerta">Bloqueio DAC</span>':'')+(a.pe?'<span class="tag ok">Pecúlio</span>':'');
   $('#f-abas').innerHTML=GRUPOS.map((g,i)=>`<button role="tab" aria-selected="${i===aba}" data-i="${i}">${g[0]}</button>`).join('');
   $$('#f-abas button').forEach(b=>b.onclick=()=>{aba=+b.dataset.i;ficha();});
   const g=GRUPOS[aba];
@@ -100,6 +100,7 @@ function ficha(){
 $('#f-alterar').onclick=()=>{editando=true;ficha();$('#f-paineis input:not([readonly])')?.focus();};
 $('#f-cancelar').onclick=()=>{editando=false;ficha();};
 $('#f-gravar').onclick=()=>{editando=false;ficha();toast('Gravado com sucesso.');};
+$('#busca-inicio').addEventListener('submit',e=>{e.preventDefault();const q=$('#bi-txt').value.trim();const por=/^\d{1,6}$/.test(q)?'mat':(/[\d]{3}[.\-]/.test(q)?'cpf':'nome');$('input[name="a-por"][value="'+por+'"]').checked=true;$('#a-buscar').value=q;ir('associados');listaAss();});
 $('#a-pesq').onclick=listaAss;$('#a-buscar').addEventListener('keydown',e=>{if(e.key==='Enter')listaAss();});
 $('#a-limpa').onclick=()=>{$('#a-buscar').value='';$('input[name="a-por"][value="nome"]').checked=true;listaAss();};
 
